@@ -317,3 +317,33 @@ The GitHub repository was created with the name `se-website`, so the contact for
 expected URL, README, package.json and the docs/diagrams were changed from `yelnur-website` to `se-website`.
 Result: `npm test` 31/31 pass; `npm run test:e2e` 48 tests, 46 pass, 0 fail, 2 skipped (AC-15, deployed site only).
 Logs: `evidence/test_unit_run5.log`, `evidence/test_e2e_run5.log`.
+
+## 6. Deployed site (https://sh-yelnur.infinityfreeapp.com/)
+
+Uploaded through the InfinityFree File Manager (`*.html`, `.htaccess`, `assets/`, `content/` of commit bb07de6).
+Tests: `BASE_URL=https://sh-yelnur.infinityfreeapp.com/ BROWSERS=<browser> npm run test:e2e`, one browser at a time.
+
+| Run | Log | Tests | Pass | Fail | Notes |
+|-----|-----|-------|------|------|-------|
+| Deployed 1 | `test_e2e_deployed_run1.log` | 48 | 0 | 0 (48 cancelled) | The setup step failed, so all 48 tests were cancelled: every request got the host's bot-check page (`aes.js`, cookie `__test`); the suite could not read the dictionaries. Test harness extended (bot check passed once, cookie reused). |
+| Deployed 2 | `test_e2e_deployed_run2.log` | 48 | 33 | 15 | Found **D-05** (form labels before the dictionary loads). Other failures: host refused connections for a while (`ERR_CONNECTION_REFUSED`) and the check cookie from Chrome was not accepted from Chromium (fixed: each browser passes the check itself). |
+| Deployed 3 (Chrome) | `test_e2e_deployed_run3_chrome.log` | 25 | 13 | 12 | The test computer lost its internet connection during the run (`ERR_INTERNET_DISCONNECTED`, `ERR_NETWORK_CHANGED`). Not a site result; repeated. |
+| Deployed 4 (Chrome) | `test_e2e_deployed_run4_chrome.log` | 25 | 24 | 1 | Only failure: FR-12 AC-16, see H-01. |
+| Deployed 4 (Chromium) | `test_e2e_deployed_run4_chromium.log` | 25 | 24 | 1 | Same single failure (H-01). |
+
+AC-15 (http → https redirect) passed on the host in both browsers. Screenshots of the deployed site:
+`evidence/screenshots_deployed/` (7 pages × 3 languages × desktop/mobile, per browser).
+Headers checked with a real browser session (`evidence/deployed_headers_check.log`): `http://` → 301 to `https://`;
+HSTS `max-age=31536000`, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` present;
+HTML/CSS/JS/JSON served with `charset=utf-8`; unknown pages and `docs/*.md` return 404.
+
+Hosting limitations observed:
+
+- **H-01** A URL with an encoded slash (`assets/..%2fdocs%2fcontext.md`) is answered by the host's front proxy with its
+  own 404 page (stylesheet from 404tutorial.com) before Apache sees it, so the site's styled 404 page cannot be shown.
+  The status is 404 and the file is not served, so the protection works (`evidence/deployed_404_check.log`). The test
+  is left unchanged and this case is recorded as a host limitation.
+- **H-02** The host sets its own technical cookie `__test` (bot check, not HttpOnly, about 6 hours) on the first visit.
+  The site itself still sets no cookie; the privacy text already says that the host may set a technical cookie.
+- **H-03** After many requests in a short time the host may refuse connections for a while, so the deployed tests are
+  run one browser at a time.
