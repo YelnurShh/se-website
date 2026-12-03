@@ -23,7 +23,7 @@ Legend: **Public** = shown on the site, **Private** = known but kept off the sit
 | C-11 | Astana Motors link, logo, screenshots | — | — | — | — | — | Astana Motors | Omitted |
 | C-12 | Future plans: master's degree abroad, then career growth | Plans | yes | yes | yes | Me | Me | Public |
 | C-13 | GitHub profile link https://github.com/YelnurShh | Contact, footer | yes | yes | yes | Me | Me | Public |
-| C-14 | Contact form (subject, message) -> GitHub issue in yelnur-website repo | Contact | yes | yes | yes | Me (code) | Me | Public |
+| C-14 | Contact form (optional name or nickname, topic, message) -> GitHub issue in se-website repo | Contact | yes | yes | yes | Me (code) | Me | Public |
 | C-15 | Privacy statement | Contact | yes | yes | yes | Me | Me | Public |
 | C-16 | Navigation labels, buttons, validation messages, page titles, meta descriptions, 404 text | all | yes | yes | yes | Me | Me | Public |
 | C-17 | Sketch-style decorations (SVG lines, paper texture) | all | — | — | — | Drawn/written by me as inline SVG/CSS | Me | Public |
@@ -40,13 +40,15 @@ No external photographs, icons, certificates or third-party media are used, so t
 
 Chosen method: **contact form that prepares a GitHub issue**, plus a link to my GitHub profile.
 
-- The visitor writes a subject and a message. JavaScript validates them and opens
-  `https://github.com/YelnurShh/yelnur-website/issues/new?title=...&body=...` with the text URL-encoded.
+- The visitor writes a topic and a message and may add a name or nickname (optional, up to 60 characters).
+  JavaScript validates them and opens
+  `https://github.com/YelnurShh/se-website/issues/new?title=...&body=...` with the text URL-encoded.
 - The visitor reviews and submits the issue from their own GitHub account. The site itself sends and stores nothing.
 - Why no personal data is exposed:
   - My e-mail and phone never appear in HTML, JSON or JavaScript (nothing for spam bots to collect).
   - No server, database or e-mail service, so there is no stored visitor data to leak.
-  - The site does not ask for the visitor's name, e-mail or phone.
+  - The site does not ask for the visitor's e-mail or phone. The name field is optional; if it is filled, the
+    name is added to the issue body ("From: …") and the field hint says it will be visible in the public issue.
 - Limitation, written in the privacy statement: GitHub issues are **public**. The form shows a note
   "Do not write personal data in the message" in all three languages. Visitors need a GitHub account.
 
@@ -60,11 +62,13 @@ Chosen method: **contact form that prepares a GitHub issue**, plus a link to my 
 | False claims | AI adds skills, technologies, results, links or numbers that are not true | Only facts from `docs/context.md`; every generated text compared line by line; no "expert", no percentages, no invented project details; Astana Motors project described only as "websites for receiving requests and organising meetings" | Low |
 | Bias in generated text | AI text becomes boastful, stereotypical, or translations change meaning or tone between kk/ru/en | Neutral, factual tone; I review each translation; same keys and structure in all three JSON files; native speaker reads Kazakh version during user testing | Medium (translation quality) |
 | Account security | Takeover of GitHub or InfinityFree account, leaked passwords or FTP credentials in the repo | Enable 2FA on GitHub (owner to confirm); strong unique passwords in a password manager; FTP credentials never committed (`.gitignore`, no config files with secrets); no passwords in the submission package | Low |
-| Visitor privacy | Visitor writes personal data in a public GitHub issue | Warning text next to the form; no tracking, cookies or analytics; language choice stored only in the visitor's own `localStorage` | Low |
+| Visitor privacy | Visitor writes personal data in a public GitHub issue | Warning text next to the form; the site itself sets no cookies and has no tracking or analytics; language choice stored only in the visitor's own `localStorage` | Low |
+| Host cookie (review R-04) | The free hosting provider (InfinityFree) may put a security check in front of the site that sets a technical cookie (for example `__test`), so a claim "this site uses no cookies" could be untrue | Privacy statement in all three languages says only what is true in both cases: the site itself sets no cookies and uses no analytics; the free hosting provider may set a technical security cookie. To be checked after deploy in DevTools → Application → Cookies on the first visit and with `curl -sI https://<subdomain>/` | Low |
 
 ## 4. Privacy statement (text for the Contact page, English master)
 
-> This site does not use cookies, analytics or trackers. Your language choice is saved only in your browser.
+> This site itself sets no cookies and uses no analytics; the free hosting provider may set a technical security
+> cookie. Your language choice is saved only in your browser.
 > The contact form does not send anything by itself: it opens a GitHub issue page that you can review and submit
 > from your own GitHub account. GitHub issues are public, so please do not write personal data there.
 > I do not publish my phone number, address or e-mail on this site.

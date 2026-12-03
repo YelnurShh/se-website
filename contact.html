@@ -56,7 +56,7 @@
         <p class="form-warning"><svg class="icon icon-warn" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5L21.5 20h-19z"/><path d="M12 9.5v5M12 17.2v.6"/></svg><span data-i18n="contact.warning">GitHub issue-лері жария. Телефон нөмірі, мекенжай немесе e-mail сияқты жеке деректерді жазбаңыз.</span></p>
         <div class="field">
           <label for="cf-name" data-i18n="contact.nameLabel">Атыңыз немесе лақап атыңыз (міндетті емес)</label>
-          <input id="cf-name" name="name" type="text" autocomplete="off" aria-describedby="cf-name-hint cf-name-error">
+          <input id="cf-name" name="name" type="text" autocomplete="nickname" aria-describedby="cf-name-hint cf-name-error">
           <p class="field-hint" id="cf-name-hint" data-i18n="contact.nameHint">60 таңбаға дейін. Ол жария issue-де көрінеді.</p>
           <p class="field-error" id="cf-name-error" hidden></p>
         </div>
@@ -74,7 +74,7 @@
         </div>
         <button type="submit" class="btn"><span data-i18n="contact.submit">GitHub арқылы жіберу</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12.5c5-.6 10-.6 15-.3M14 7l5.5 5.3L14 17.5"/></svg></button>
         <div class="form-status" role="status">
-          <p id="form-success" class="form-success" hidden><span data-i18n="contact.success">Алдын ала толтырылған GitHub issue жаңа қойындыда ашылды. Оны тексеріп, өз GitHub аккаунтыңыздан жіберіңіз.</span> <a id="issue-link" href="https://github.com/YelnurShh/yelnur-website/issues/new" target="_blank" rel="noopener noreferrer" data-i18n="contact.fallbackLink">GitHub issue бетін ашу</a></p>
+          <p id="form-success" class="form-success" hidden><span data-i18n="contact.success">Алдын ала толтырылған GitHub issue жаңа қойындыда ашылуы тиіс. Оны тексеріп, өз GitHub аккаунтыңыздан жіберіңіз. Егер қойынды ашылмаса, мына сілтемені пайдаланыңыз:</span> <a id="issue-link" href="https://github.com/YelnurShh/se-website/issues/new" target="_blank" rel="noopener noreferrer" data-i18n="contact.fallbackLink">GitHub issue бетін ашу</a></p>
         </div>
       </form>
       <div class="contact-aside">
@@ -85,7 +85,7 @@
         </section>
         <section id="privacy" class="card note-card" aria-labelledby="privacy-title">
           <h2 id="privacy-title" data-i18n="contact.privacyHeading">Құпиялылық</h2>
-          <p data-i18n="contact.privacy1">Бұл сайт cookie файлдарын, аналитиканы немесе трекерлерді қолданбайды. Таңдаған тіліңіз тек өз браузеріңізде сақталады.</p>
+          <p data-i18n="contact.privacy1">Бұл сайттың өзі cookie файлдарын орнатпайды және аналитиканы қолданбайды; тегін хостинг провайдері техникалық қауіпсіздік cookie файлын орнатуы мүмкін. Таңдаған тіліңіз тек өз браузеріңізде сақталады.</p>
           <p data-i18n="contact.privacy2">Байланыс формасы өздігінен ештеңе жібермейді: ол GitHub issue бетін ашады, сіз оны тексеріп, өз GitHub аккаунтыңыздан жібересіз.</p>
           <p data-i18n="contact.privacy3">GitHub issue-лері жария, сондықтан онда жеке деректеріңізді жазбаңыз.</p>
           <p data-i18n="contact.privacy4">Мен бұл сайтта телефон нөмірімді, мекенжайымды немесе e-mail-ымды жарияламаймын.</p>

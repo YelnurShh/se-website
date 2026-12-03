@@ -15,19 +15,19 @@ Page -> Main : load module
 Main -> I18n : init()
 I18n -> LS : getItem("lang")
 LS --> I18n : "ru" (or null)
-I18n -> Server : GET i18n/ru.json
+I18n -> Server : GET content/i18n/ru.json
 alt dictionary loaded
   Server --> I18n : 200 JSON
   I18n -> Page : set textContent, title,\nmeta description, html lang="ru"
 else fetch error / missing key
   Server --> I18n : error
-  I18n -> Page : keep English fallback,\nshow small notice
+  I18n -> Page : keep Kazakh fallback,\nshow small notice
 end
 
 == Switch language ==
 Visitor -> Page : click "ҚАЗ"
 Page -> I18n : setLanguage("kk")
-I18n -> Server : GET i18n/kk.json
+I18n -> Server : GET content/i18n/kk.json
 Server --> I18n : 200 JSON
 I18n -> Page : update all texts, aria-pressed,\nhtml lang="kk"
 I18n -> LS : setItem("lang", "kk")
@@ -35,14 +35,14 @@ I18n -> LS : setItem("lang", "kk")
 == Contact form ==
 Visitor -> Page : fill subject + message,\nclick "Send via GitHub"
 Page -> Contact : submit event
-Contact -> Contact : validate(subject, message)
+Contact -> Contact : validateContact(name, topic, message)
 alt invalid
   Contact -> I18n : t("form.error.*")
   I18n --> Contact : message in Kazakh
   Contact -> Page : show error next to field\n(aria-describedby)
 else valid
   Contact -> Contact : buildIssueUrl()\n(encodeURIComponent)
-  Contact -> GitHub : open new tab\n/YelnurShh/yelnur-website/issues/new?title=..&body=..
+  Contact -> GitHub : open new tab\n/YelnurShh/se-website/issues/new?title=..&body=..
   GitHub --> Visitor : pre-filled issue page\n(visitor reviews and submits)
 end
 @enduml

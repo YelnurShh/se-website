@@ -40,4 +40,4 @@ contact form that prepares a GitHub issue. Do NOT use a dark theme, a single-pag
 - Static files only (InfinityFree free plan; no PHP needed, no database, no e-mail sending).
 - No frameworks, no npm runtime dependencies. Plain HTML, CSS, JavaScript (ES modules).
 - Node.js built-in test runner for unit tests; Playwright + Google Chrome (already installed locally) for browser tests.
-- Repository: https://github.com/YelnurShh/yelnur-website (created and pushed by the owner).
+- Repository: https://github.com/YelnurShh/se-website (created and pushed by the owner).

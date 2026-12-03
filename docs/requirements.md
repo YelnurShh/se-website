@@ -24,7 +24,7 @@ In scope:
 - Pages: Home, Education, Life (hobbies, achievement, extracurricular), Projects, Plans, Contact (with privacy statement).
 - Runtime language switching kk / ru / en using JSON dictionaries.
 - Contact form that prepares a GitHub issue (no e-mail, no server).
-- Unit tests (Node.js test runner) and browser tests (Playwright + Google Chrome), at least 12 tests.
+- Unit tests (Node.js test runner) and browser tests (Playwright in Google Chrome and Playwright Chromium), at least 12 tests.
 - Deployment on an InfinityFree free subdomain over HTTPS.
 
 ## 4. Constraints
@@ -43,7 +43,7 @@ In scope:
 | R-01 | Site looks similar to the twin brother's site | Different visual style, multi-page structure, different language mechanism; compare before release |
 | R-02 | AI-generated text adds invented facts | Every text checked against `docs/context.md`; review step before each commit |
 | R-03 | Poor Kazakh/Russian translation | I review all translations myself; one native speaker in manual testing |
-| R-04 | JSON dictionary fails to load (network, wrong path on host) | English text is already in the HTML as fallback |
+| R-04 | JSON dictionary fails to load (network, wrong path on host) | Kazakh text is already in the HTML as fallback |
 | R-05 | InfinityFree limits (free SSL delay, caching, file manager issues) | Deploy early, check HTTPS, keep a source backup in GitHub |
 | R-06 | Accidental leak of private data in repo or commits | Privacy checklist, search repo for phone/e-mail patterns before release |
 
@@ -69,7 +69,7 @@ In scope:
 | FR-07 | Every page has the same main navigation to all six pages and marks the current page. |
 | FR-08 | Every page has a language switcher (kk / ru / en) that translates all text, navigation, buttons, validation messages, page title and meta description without reloading. |
 | FR-09 | The chosen language is remembered when the visitor moves to another page or returns later. |
-| FR-10 | The Contact page has a form (subject, message) that validates input and opens a pre-filled GitHub "new issue" page in the site repository. |
+| FR-10 | The Contact page has a form (optional name or nickname, topic, message) that validates input and opens a pre-filled GitHub "new issue" page in the site repository. |
 | FR-11 | The Contact page shows the GitHub profile link and a short privacy statement. |
 | FR-12 | Unknown URLs show a custom 404 page with a link back to Home. |
 
@@ -83,7 +83,7 @@ In scope:
 | NFR-04 | Privacy | No private data from the "Omitted" list in HTML, JSON, comments or commits; no cookies, analytics or third-party requests. |
 | NFR-05 | Security | Site served only over HTTPS; user input is never inserted as HTML (textContent / URL encoding only); no secrets in the repository; basic Content-Security-Policy meta tag. |
 | NFR-06 | Performance | Total page weight under 300 KB, no external fonts or libraries; Lighthouse performance score at least 90 on mobile. |
-| NFR-07 | Maintainability | Content is stored in `i18n/kk.json`, `ru.json`, `en.json` with the same keys; CSS in one stylesheet with custom properties; JS split into small ES modules; README and AGENTS.md describe commands and conventions. |
+| NFR-07 | Maintainability | Content is stored in `content/i18n/kk.json`, `ru.json`, `en.json` with the same keys; CSS in one stylesheet with custom properties; JS split into small ES modules; README and AGENTS.md describe commands and conventions. |
 | NFR-08 | Compatibility / encoding | UTF-8 everywhere; Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і) display correctly in current Chrome, Firefox, Safari and Edge. |
 
 ## 9. User stories and acceptance criteria
@@ -95,17 +95,17 @@ In scope:
 **US-02** — As a Kazakh-speaking visitor, I want to switch the site to Kazakh, so that I can read it in my language.
 - AC-03: Given I am on any page, When I choose "ҚАЗ", Then all visible text, buttons and the page title change to Kazakh and `<html lang>` becomes `kk`.
 - AC-04: Given I chose Russian on one page, When I open another page, Then it is shown in Russian.
-- AC-05: Given a dictionary file cannot be loaded, When I switch language, Then the English text stays visible and a short message is shown instead of an empty page.
+- AC-05: Given a dictionary file cannot be loaded, When I switch language, Then the Kazakh text stays visible and a short message is shown instead of an empty page.
 
 **US-03** — As a mobile visitor, I want the site to be readable on my phone, so that I do not need to zoom.
 - AC-06: Given a 375 px wide screen, When I open any page, Then there is no horizontal scroll and the menu button opens the navigation.
 
 **US-04** — As a keyboard or screen-reader user, I want accessible navigation, so that I can use the site without a mouse.
 - AC-07: Given I press Tab on a page, When focus moves, Then the first stop is "Skip to content", focus is always visible and all links and buttons are reachable.
-- AC-08: Given an automated accessibility check (axe), When it runs on each page, Then there are no serious or critical violations.
+- AC-08: Given the automated accessibility checks (written with Playwright, no axe), When they run on each page, Then there are no serious problems.
 
 **US-05** — As a visitor, I want to contact Yelnur without seeing his private data, so that I can ask a question safely.
-- AC-09: Given I fill subject and message correctly, When I press "Send via GitHub", Then a new tab opens the GitHub new-issue page of the site repository with my text pre-filled.
+- AC-09: Given I fill topic and message correctly, When I press "Send via GitHub", Then a new tab opens the GitHub new-issue page of the site repository with my text pre-filled.
 - AC-10: Given the message is empty or too short, When I press the button, Then an error message in the current language appears next to the field and nothing opens.
 - AC-11: Given I type `<script>` in the form, When it is processed, Then it is not executed and is only URL-encoded.
 
@@ -131,7 +131,7 @@ In scope:
 | B-05 | Contact form with validation and GitHub issue link | FR-10, NFR-05 | Must | 1 |
 | B-06 | First deploy to InfinityFree over HTTPS | NFR-05 | Must | 1 |
 | B-07 | Unit tests (i18n, validation, URL builder) + Playwright tests, at least 12 | AC-01..AC-16 | Must | 2 |
-| B-08 | Accessibility pass: axe, contrast, focus, alt text | NFR-03, AC-07, AC-08 | Must | 2 |
+| B-08 | Accessibility pass: Playwright checks, contrast, focus, alt text | NFR-03, AC-07, AC-08 | Must | 2 |
 | B-09 | Translation review by me + native speaker user test | NFR-08, R-03 | Must | 2 |
 | B-10 | Privacy scan test and CSP meta tag | NFR-04, NFR-05, AC-14 | Should | 2 |
 | B-11 | 404 page in three languages | FR-12, AC-16 | Should | 2 |

@@ -5,7 +5,7 @@ Personal website for KBTU Software Engineering, TSIS #01. A static, multi-page s
 
 - No frameworks, no build step, no runtime dependencies: plain HTML, CSS and JavaScript ES modules.
 - Hosting: InfinityFree free subdomain over HTTPS (subdomain not chosen yet).
-- Repository: https://github.com/YelnurShh/yelnur-website
+- Repository: https://github.com/YelnurShh/se-website
 
 ## Run locally
 
@@ -13,8 +13,21 @@ Requires Node.js 20 or newer.
 
 ```sh
 npm run serve          # http://127.0.0.1:8080/  (PORT=3000 npm run serve to change the port)
-npm test               # node --test tests/*.test.mjs  (tests are added in iteration 2)
+npm test               # unit + static tests: node --test tests/*.test.mjs
+npm run test:e2e       # browser tests (Playwright; starts scripts/serve.mjs itself)
 ```
+
+The browser tests need Playwright, which is not a dependency of this repository (`package.json` has none).
+The test script loads it like this:
+
+- if the environment variable `PLAYWRIGHT_MODULE` is set, from that file (path or `file:` URL of a Playwright
+  `index.mjs`), for example
+  `PLAYWRIGHT_MODULE=/path/to/node_modules/playwright/index.mjs npm run test:e2e`;
+- otherwise with a normal `import('playwright')`, so a Playwright package that Node can resolve (for example
+  installed globally or in a parent folder) is used.
+
+No local path is stored in the repository. Other variables (`BASE_URL`, `BROWSERS`, `SHOT_DIR`,
+`CHROMIUM_EXECUTABLE`) are described at the top of `tests/e2e/site.e2e.mjs` and in `docs/testing.md`.
 
 Opening the HTML files directly with `file://` shows the Kazakh text, but language switching needs
 the server because the dictionaries are loaded with `fetch`.
@@ -30,6 +43,7 @@ assets/js/nav.js            current-page marker, mobile menu
 assets/js/contact.js        form validation + GitHub issue URL builder
 content/i18n/kk.json ru.json en.json   all visible text, same keys in every file
 scripts/serve.mjs           local static server (node:http only)
+tests/                      unit + static tests (*.test.mjs), browser tests (e2e/site.e2e.mjs)
 .htaccess                   HTTPS redirect, UTF-8, caching, 404 page
 docs/                       requirements, design, privacy, diagrams (not deployed)
 ```
@@ -48,7 +62,7 @@ It also sets `<html lang>`, the page title and the meta description (`meta.<page
 ## Contact form
 
 The form (name — optional, topic, message) is validated in the browser. When it is valid, a new tab opens
-`https://github.com/YelnurShh/yelnur-website/issues/new` with the title and body URL-encoded and
+`https://github.com/YelnurShh/se-website/issues/new` with the title and body URL-encoded and
 length-limited. The visitor reviews and submits the issue from their own GitHub account. The site stores
 and sends nothing. GitHub issues are public — the form warns about that.
 

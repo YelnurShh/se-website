@@ -10,11 +10,12 @@ Read first: `docs/context.md` (facts and twin rule), `docs/requirements.md` (FR 
 
 ```sh
 npm run serve                       # local server, http://127.0.0.1:8080/
-npm test                            # unit tests: node --test tests/*.test.mjs
+npm test                            # unit + static tests: node --test tests/*.test.mjs
+npm run test:e2e                    # browser tests: tests/e2e/site.e2e.mjs
 node --check assets/js/<file>.js    # syntax check of one module
 ```
 
-Browser tests (iteration 2) use Playwright with the locally installed Google Chrome. Accessibility checks
+Browser tests use Playwright with the locally installed Google Chrome and Playwright Chromium. Accessibility checks
 are written with Playwright only (no axe).
 
 ## Content rules
@@ -29,16 +30,19 @@ are written with Playwright only (no axe).
 
 ## Twin rule
 
-The twin brother's site uses a dark theme, a single-page timeline and a build step. This site must not:
-keep the light paper-and-ink look, separate HTML pages and runtime JSON translations.
+The twin brother's site uses a dark theme, a single-page timeline and a build step. This site must not use a dark
+theme, a single-page timeline or a build step. It keeps the light paper-and-ink look, separate HTML pages and runtime
+JSON translations.
 
 ## Conventions
 
 - Every visible string lives in `content/i18n/{kk,ru,en}.json` with the **same keys** in all three files.
   HTML contains the Kazakh text as fallback plus `data-i18n` / `data-i18n-attr` keys.
 - Page titles and descriptions: `meta.<page>.title|description`, `<page>` = `<body data-page>`.
-- Header, nav, notice and footer markup is identical on every page (no templating). Change all pages together.
-  `404.html` uses `<base href="/">` so the same relative links work at any URL.
+- Header, nav, notice and footer markup is identical on every page (no templating; `404.html` differs only in its
+  root-absolute URLs). Change all pages together.
+  `404.html` is served at any URL, so it has no `<base>` and all its local URLs are root-absolute
+  (`/assets/…`, `/index.html`, …); the other pages use relative URLs.
 - Write user text with `textContent` / `setAttribute` only; never `innerHTML`. URL-encode user input.
 - JS: small ES modules in `assets/js/`, pure helpers exported and free of DOM access at import time.
 - CSS: one file, custom properties in `:root`, mobile-first, visible focus, `prefers-reduced-motion` respected.

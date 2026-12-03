@@ -2,7 +2,7 @@
 // Nothing is stored or sent by this site. User input is only URL-encoded, never inserted as HTML.
 import { t, CHANGE_EVENT } from './i18n.js';
 
-export const ISSUE_URL = 'https://github.com/YelnurShh/yelnur-website/issues/new';
+export const ISSUE_URL = 'https://github.com/YelnurShh/se-website/issues/new';
 export const LIMITS = Object.freeze({
   name: Object.freeze({ min: 0, max: 60 }),
   topic: Object.freeze({ min: 3, max: 100 }),

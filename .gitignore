@@ -7,3 +7,6 @@ playwright-report/
 # FTP / hosting credentials must never be committed
 .ftpconfig
 sftp-config.json
+
+# Test output (screenshots)
+tests/output/

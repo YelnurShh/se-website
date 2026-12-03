@@ -2,7 +2,7 @@
 // Usage: npm run serve   (PORT=8080 by default)
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
-import { extname, join, normalize, resolve, sep } from 'node:path';
+import { extname, join, normalize, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -51,7 +51,11 @@ const server = createServer(async (req, res) => {
     if (pathname.endsWith('/')) pathname += 'index.html';
 
     const file = normalize(join(ROOT, pathname));
-    const allowed = (file === ROOT || file.startsWith(ROOT + sep)) && PUBLIC.some((re) => re.test(pathname));
+    // The allow-list is checked against the normalised path inside ROOT, not the raw request path: "%2f" survives
+    // URL parsing, so "/assets/..%2fdocs%2fx.md" would match /^\/assets\// but resolve to ROOT/docs/x.md.
+    const inside = file === ROOT || file.startsWith(ROOT + sep);
+    const rel = '/' + relative(ROOT, file).split(sep).join('/');
+    const allowed = inside && PUBLIC.some((re) => re.test(rel));
     if (allowed && (await stat(file).catch(() => null))?.isFile()) {
       await send(res, 200, file);
     } else {

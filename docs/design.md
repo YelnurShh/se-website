@@ -15,7 +15,7 @@ no build step (twin rule).
 ├── contact.html     Contact form, GitHub link, privacy statement
 └── 404.html         Not found (not in navigation)
 
-i18n/en.json  i18n/kk.json  i18n/ru.json   (text for every page)
+content/i18n/kk.json  content/i18n/ru.json  content/i18n/en.json   (text for every page)
 ```
 
 Every page links to every other main page through the header navigation (1 click).
@@ -49,8 +49,9 @@ Contact page main area (desktop):
 ```
 |   Contact (h1)                                                     |
 |   +-------------------------------+   +--------------------------+ |
-|   | Subject  [__________________] |   | GitHub: YelnurShh  ->    | |
-|   | Message  [__________________] |   | Privacy statement text   | |
+|   | Name (optional) [___________] |   | GitHub: YelnurShh  ->    | |
+|   | Topic    [__________________] |   | Privacy statement text   | |
+|   | Message  [__________________] |   |                          | |
 |   |          [__________________] |   |                          | |
 |   | ! Do not write personal data  |   +--------------------------+ |
 |   | [ Send via GitHub ]           |                                |
@@ -97,13 +98,13 @@ Static multi-page site, no server logic, no build step. The browser loads plain 
 
 ```
 Browser
-  ├─ page.html  (semantic HTML, English text inside as fallback, data-i18n keys)
-  ├─ css/style.css   (custom properties, layout, sketch style)
-  └─ js/main.js (ES module, entry)
-        ├─ js/i18n.js       load JSON, apply text, remember language
-        ├─ js/nav.js        mobile menu toggle, current-page marker
-        └─ js/contact.js    form validation + GitHub issue URL builder
-               └─ fetch i18n/{lang}.json
+  ├─ page.html  (semantic HTML, Kazakh text inside as fallback, data-i18n keys)
+  ├─ assets/css/style.css   (custom properties, layout, sketch style)
+  └─ assets/js/main.js (ES module, entry)
+        ├─ assets/js/i18n.js       load JSON, apply text, remember language
+        │      └─ fetch content/i18n/{lang}.json
+        ├─ assets/js/nav.js        mobile menu toggle, current-page marker
+        └─ assets/js/contact.js    form validation + GitHub issue URL builder
 ```
 
 ### Folder structure
@@ -112,11 +113,12 @@ Browser
 site/
   index.html education.html life.html projects.html plans.html contact.html 404.html
   .htaccess            (force HTTPS, ErrorDocument 404)
-  css/style.css
-  js/main.js js/i18n.js js/nav.js js/contact.js
-  i18n/en.json i18n/kk.json i18n/ru.json
-  tests/unit/*.test.js        (node --test)
-  tests/e2e/*.spec.js         (Playwright, Google Chrome)
+  assets/css/style.css
+  assets/js/main.js assets/js/i18n.js assets/js/nav.js assets/js/contact.js
+  content/i18n/kk.json content/i18n/ru.json content/i18n/en.json
+  scripts/serve.mjs           (local static server)
+  tests/*.test.mjs            (node --test: unit and static tests)
+  tests/e2e/site.e2e.mjs      (Playwright + node:test, Google Chrome and Playwright Chromium)
   docs/  README.md  AGENTS.md
 ```
 
@@ -125,15 +127,16 @@ site/
 Every page uses the same skeleton:
 
 ```
-<html lang="en">
-  <head> meta charset UTF-8, viewport, <title data-i18n="meta.<page>.title">,
-         <meta name="description" data-i18n-attr="content:meta.<page>.description">, CSP meta, style.css </head>
+<html lang="kk">
+  <head> meta charset UTF-8, viewport, CSP meta, <title> and <meta name="description"> (Kazakh text;
+         replaced from meta.<page>.title / meta.<page>.description), assets/css/style.css,
+         <script type="module" src="assets/js/main.js"> </head>
   <body data-page="<page>">
     <a class="skip-link" href="#main">          (component: SkipLink)
     <header> site name + <nav> + language switcher   (components: SiteHeader, MainNav, LangSwitcher, MenuButton)
+    <p id="i18n-notice" hidden>                  (notice when a dictionary cannot be loaded)
     <main id="main"> h1 + sections/cards         (components: PageIntro, Card)
     <footer> GitHub link + privacy link          (component: SiteFooter)
-    <script type="module" src="js/main.js">
 ```
 
 | Page | Main content (sections) |
@@ -147,7 +150,8 @@ Every page uses the same skeleton:
 | 404 | Message + link to Home |
 
 Header, navigation and footer are copied into each HTML file (no templating, because there is no build step).
-A unit test checks that the navigation is identical on all pages.
+A unit test compares the header and footer markup of all pages. `404.html` is served at any URL, so its local
+URLs are root-absolute (`/assets/…`, `/index.html`, …) instead of relative, and it has no `<base>` element.
 
 ## 5. Navigation
 
@@ -158,27 +162,27 @@ A unit test checks that the navigation is identical on all pages.
 
 ## 6. Language-switching mechanism
 
-1. HTML contains English text and `data-i18n="section.key"` attributes (and `data-i18n-attr` for `alt`, `content`, `aria-label`, `placeholder`).
-2. On load, `i18n.js` picks the language in this order: `?lang=` in URL → `localStorage["lang"]` → `navigator.language` (kk/ru) → `en`.
-3. It fetches `i18n/{lang}.json`, replaces each element's `textContent` (never `innerHTML`), updates `<title>`, meta description and `<html lang>`.
-4. The switcher (three `<button>`s with `aria-pressed`) calls the same function, saves the choice in `localStorage` and updates text without reload.
+1. HTML contains Kazakh text and `data-i18n="section.key"` attributes (and `data-i18n-attr` for attributes such as `aria-label` and `placeholder`).
+2. On load, `i18n.js` picks the language in this order: `?lang=` in URL → `localStorage["lang"]` → browser languages (`navigator.languages`, kk/ru/en) → `kk`.
+3. It fetches `content/i18n/{lang}.json`, replaces each element's `textContent` (never `innerHTML`), updates `<title>` and meta description (`meta.<page>.*`, `<page>` = `<body data-page>`) and `<html lang>`.
+4. The switcher (three `<button>`s with `aria-pressed`) calls the same function, saves the choice in `localStorage` and in `?lang=` (`history.replaceState`), adds `?lang=` to internal `.html` links and updates text without reload.
 5. Validation messages in `contact.js` are read from the same dictionary.
-6. If fetch fails or a key is missing, the English text from the HTML stays and a small notice is shown (graceful failure, AC-05).
-7. A unit test checks that `en.json`, `kk.json` and `ru.json` have exactly the same keys and no empty values.
+6. If the dictionary cannot be loaded, the Kazakh dictionary is used (if that fails too, the Kazakh text from the HTML stays) and a small notice is shown (graceful failure, AC-05). A missing key leaves the element's current text unchanged.
+7. A unit test checks that `kk.json`, `ru.json` and `en.json` have exactly the same keys and no empty values.
 
 ## 7. Storage approach
 
-- Content: static JSON files in `i18n/` (one per language), versioned in Git.
+- Content: static JSON files in `content/i18n/` (one per language), versioned in Git.
 - Visitor state: only the language code in `localStorage` (wrapped in try/catch; works without it).
-- No cookies, no database, no server storage. Contact messages are stored by GitHub (issues), not by the site.
-- Backup: GitHub repository https://github.com/YelnurShh/yelnur-website plus a tagged release archive.
+- The site itself sets no cookies (the free host may set a technical security cookie, see `privacy-ethics.md`), no database, no server storage. Contact messages are stored by GitHub (issues), not by the site.
+- Backup: GitHub repository https://github.com/YelnurShh/se-website plus a tagged release archive.
 
 ## 8. Design decisions and trade-offs
 
 **DD-01 — Runtime JSON dictionaries instead of three copies of every page.**
 - Pros: one HTML structure, content separate from presentation, easy key-parity test, switch without reload, different from brother's approach.
-- Cons: needs JavaScript; brief flash of English before the dictionary loads; search engines mainly see English.
-- Mitigation: English fallback in HTML; hide body text for max ~200 ms only when a non-English language is stored.
+- Cons: needs JavaScript; brief flash of Kazakh before a Russian or English dictionary loads; search engines mainly see Kazakh.
+- Mitigation: Kazakh fallback in HTML, so every page is readable without JavaScript.
 
 **DD-02 — Multi-page static site without a build step.**
 - Pros: works on InfinityFree free plan, each page has its own URL and title, simple to deploy by FTP, easy to explain at the demo.
@@ -200,8 +204,7 @@ A unit test checks that the navigation is identical on all pages.
 |-----------|-------|---------|
 | Runtime code / CSS / icons / fonts | — | **None reused.** All HTML, CSS, JS and inline SVG are written for this project. |
 | Node.js built-in test runner | dev only (tests) | MIT (Node.js) |
-| Playwright | dev only (browser tests), not deployed | Apache-2.0 |
-| @axe-core/playwright (if used for AC-08) | dev only, not deployed | MPL-2.0 |
+| Playwright | dev only (browser tests; accessibility checks are written with Playwright, no axe), not deployed | Apache-2.0 |
 | Google Chrome | local browser for tests | Proprietary, not distributed |
 
 Dev tools are not shipped to the hosting server.

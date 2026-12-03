@@ -14,10 +14,10 @@ node "InfinityFree hosting (HTTPS)" {
   }
 
   package "Presentation" {
-    [css/style.css] as CSS
+    [assets/css/style.css] as CSS
   }
 
-  package "Scripts (ES modules)" {
+  package "Scripts (ES modules, assets/js/)" {
     [main.js] as Main
     [i18n.js] as I18n
     [nav.js] as Nav
@@ -25,9 +25,9 @@ node "InfinityFree hosting (HTTPS)" {
   }
 
   package "Content (data)" {
-    database "i18n/en.json" as EN
-    database "i18n/kk.json" as KK
-    database "i18n/ru.json" as RU
+    database "content/i18n/en.json" as EN
+    database "content/i18n/kk.json" as KK
+    database "content/i18n/ru.json" as RU
   }
 
   [.htaccess] as Htaccess
@@ -38,12 +38,12 @@ node "Visitor browser" {
 }
 
 cloud "GitHub" {
-  [Issues of yelnur-website] as Issues
+  [Issues of se-website] as Issues
   [Profile YelnurShh] as Profile
 }
 
 interface "t(key)\nsetLanguage(lang)" as II18n
-interface "validate()\nbuildIssueUrl()" as IContact
+interface "validateContact()\nbuildIssueUrl()" as IContact
 
 Home ..> CSS
 Home ..> Main
