@@ -1,0 +1,54 @@
+# Apache configuration for InfinityFree (static site, no PHP needed).
+
+# --- Force HTTPS ---
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# --- Encoding ---
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .json
+<IfModule mod_mime.c>
+  AddType text/javascript .js .mjs
+  AddType application/json .json
+</IfModule>
+
+# --- Custom error page ---
+ErrorDocument 404 /404.html
+
+# --- No directory listings ---
+Options -Indexes
+
+# --- Do not serve development files if they are uploaded by mistake ---
+<IfModule mod_rewrite.c>
+  RewriteRule ^(docs|tests|scripts|node_modules)(/|$) - [R=404,L]
+  RewriteRule (^|/)\.(?!well-known) - [R=404,L]
+  RewriteRule \.(md|mjs|puml|log)$ - [R=404,L]
+  RewriteRule ^package(-lock)?\.json$ - [R=404,L]
+</IfModule>
+
+# --- Caching: HTML and dictionaries revalidate, CSS/JS cached for a week ---
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/json "access plus 1 hour"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType text/javascript "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Шахар Елнұр — жеке сайт</title>
+  <meta name="description" content="ҚБТУ-дың «Ақпараттық жүйелер» мамандығының студенті Шахар Елнұрдың жеке сайты.">
+  <meta name="theme-color" content="#f7f3ea">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main" data-i18n="common.skip">Негізгі мазмұнға өту</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="ink" pathLength="1" d="M20 4.5c8.6.3 15.2 6.9 15.3 15.6.1 8.4-6.6 15.4-15.2 15.5C11.4 35.7 4.6 28.9 4.6 20.3 4.5 11.6 11.5 4.3 20 4.5z"/><path class="ink" pathLength="1" d="M12.5 12.5l7.5 9 7.6-9.4M20 21.5v8"/></svg>
+        <span data-i18n="common.siteName">Шахар Елнұр</span>
+      </a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7c5-1 11-1 16 0M4 12c5-.6 11-.6 16 0M4 17c5-1 11-1 16 0"/></svg>
+        <span data-i18n="common.menu">Мәзір</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Негізгі навигация" data-i18n-attr="aria-label:common.navLabel">
+        <ul>
+          <li><a href="index.html" data-nav="home" data-i18n="nav.home">Басты бет</a></li>
+          <li><a href="education.html" data-nav="education" data-i18n="nav.education">Білім</a></li>
+          <li><a href="life.html" data-nav="life" data-i18n="nav.life">Өмір</a></li>
+          <li><a href="projects.html" data-nav="projects" data-i18n="nav.projects">Жобалар</a></li>
+          <li><a href="plans.html" data-nav="plans" data-i18n="nav.plans">Жоспарлар</a></li>
+          <li><a href="contact.html" data-nav="contact" data-i18n="nav.contact">Байланыс</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Тіл" data-i18n-attr="aria-label:common.langLabel">
+        <button type="button" data-lang="kk" lang="kk" aria-label="Қазақша" aria-pressed="true">ҚАЗ</button>
+        <button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">РУС</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">ENG</button>
+      </div>
+    </div>
+  </header>
+  <p id="i18n-notice" class="i18n-notice" role="status" hidden data-i18n="common.loadError">Таңдалған тіл жүктелмеді. Сайттың қазақша нұсқасы көрсетілді.</p>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="home-title">
+      <div class="hero-text">
+        <p class="kicker" data-i18n="home.kicker">Сәлем, мен —</p>
+        <h1 id="home-title" data-i18n="home.title">Шахар Елнұр</h1>
+        <p class="lead" data-i18n="home.lead">ҚБТУ-да — Қазақстан-Британ техникалық университетінде «Ақпараттық жүйелер» мамандығы бойынша оқимын.</p>
+      </div>
+      <aside class="note-card" aria-labelledby="facts-title">
+        <h2 id="facts-title" data-i18n="home.factsHeading">Қысқаша</h2>
+        <dl class="facts">
+          <div><dt data-i18n="home.factUniLabel">Университет</dt><dd data-i18n="home.factUni">ҚБТУ</dd></div>
+          <div><dt data-i18n="home.factMajorLabel">Мамандық</dt><dd data-i18n="home.factMajor">Ақпараттық жүйелер</dd></div>
+          <div><dt data-i18n="home.factSchoolLabel">Мектеп</dt><dd data-i18n="home.factSchool">№264 мектеп, Қызылорда</dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/YelnurShh" target="_blank" rel="noopener noreferrer">YelnurShh <span class="visually-hidden" data-i18n="common.newTab">(жаңа қойындыда ашылады)</span></a></dd></div>
+        </dl>
+        <svg class="doodle" viewBox="0 0 220 160" aria-hidden="true" focusable="false"><path class="ink" pathLength="1" d="M30 30c25-6 55-6 80 2v110c-25-8-55-8-80-2z"/><path class="ink" pathLength="1" d="M110 32c25-8 55-8 80-2v110c-25-6-55-6-80 2"/><path class="ink" pathLength="1" d="M45 55c15-3 35-3 50 0M45 75c15-3 35-3 50 0M45 95c12-2 25-2 35 0"/><path class="ink" pathLength="1" d="M128 100c10-25 25-40 45-45M130 98l-6 14 14-7"/><path class="ink" pathLength="1" d="M150 70l30-30 8 8-30 30z"/></svg>
+      </aside>
+    </section>
+    <section class="explore" aria-labelledby="explore-title">
+      <h2 id="explore-title" data-i18n="home.exploreHeading">Осы дәптердің беттері</h2>
+      <ul class="card-grid">
+        <li><a class="card card-link" href="education.html"><h3 data-i18n="nav.education">Білім</h3><p data-i18n="home.cards.education">Университет, мектеп және оқып шыққан пәндер.</p></a></li>
+        <li><a class="card card-link" href="life.html"><h3 data-i18n="nav.life">Өмір</h3><p data-i18n="home.cards.life">Хоббилер, жетістік және табиғат аясындағы уақыт.</p></a></li>
+        <li><a class="card card-link" href="projects.html"><h3 data-i18n="nav.projects">Жобалар</h3><p data-i18n="home.cards.projects">Өтінімдер қабылдауға және кездесулер ұйымдастыруға арналған сайттар.</p></a></li>
+        <li><a class="card card-link" href="plans.html"><h3 data-i18n="nav.plans">Жоспарлар</h3><p data-i18n="home.cards.plans">Шетелде магистратура, одан кейін мансаптық өсу.</p></a></li>
+        <li><a class="card card-link" href="contact.html"><h3 data-i18n="nav.contact">Байланыс</h3><p data-i18n="home.cards.contact">Маған GitHub арқылы жазыңыз.</p></a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p data-i18n="common.copyright">© Шахар Елнұр</p>
+      <ul class="footer-links" aria-label="Төменгі сілтемелер" data-i18n-attr="aria-label:common.footerLabel">
+        <li><a href="https://github.com/YelnurShh" target="_blank" rel="noopener noreferrer">GitHub <span class="visually-hidden" data-i18n="common.newTab">(жаңа қойындыда ашылады)</span></a></li>
+        <li><a href="contact.html#privacy" data-i18n="common.footerPrivacy">Құпиялылық</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

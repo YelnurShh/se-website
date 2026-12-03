@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "home": {
+      "title": "Shakhar Yelnur — personal website",
+      "description": "Personal website of Shakhar Yelnur, an Information Systems student at KBTU."
+    },
+    "education": {
+      "title": "Education — Shakhar Yelnur",
+      "description": "KBTU, Information Systems, School No. 264 in Kyzylorda and completed subjects."
+    },
+    "life": {
+      "title": "Life — Shakhar Yelnur",
+      "description": "Hobbies, the Inofest achievement, the mountains and nature."
+    },
+    "projects": {
+      "title": "Projects — Shakhar Yelnur",
+      "description": "Websites built for Astana Motors for receiving requests and organising meetings."
+    },
+    "plans": {
+      "title": "Plans — Shakhar Yelnur",
+      "description": "Future plans: a master's degree abroad, then career growth."
+    },
+    "contact": {
+      "title": "Contact — Shakhar Yelnur",
+      "description": "A contact form that prepares a GitHub issue, the GitHub profile and the privacy statement."
+    },
+    "notFound": {
+      "title": "Page not found — Shakhar Yelnur",
+      "description": "This page does not exist."
+    }
+  },
+  "common": {
+    "skip": "Skip to content",
+    "siteName": "Shakhar Yelnur",
+    "navLabel": "Main navigation",
+    "menu": "Menu",
+    "langLabel": "Language",
+    "loadError": "The selected language could not be loaded. The Kazakh version is shown.",
+    "footerLabel": "Footer links",
+    "footerPrivacy": "Privacy",
+    "newTab": "(opens in a new tab)",
+    "copyright": "© Shakhar Yelnur"
+  },
+  "nav": {
+    "home": "Home",
+    "education": "Education",
+    "life": "Life",
+    "projects": "Projects",
+    "plans": "Plans",
+    "contact": "Contact"
+  },
+  "home": {
+    "kicker": "Hello, I am",
+    "title": "Shakhar Yelnur",
+    "lead": "I study Information Systems at KBTU — Kazakh-British Technical University.",
+    "factsHeading": "In short",
+    "factUniLabel": "University",
+    "factUni": "KBTU",
+    "factMajorLabel": "Major",
+    "factMajor": "Information Systems",
+    "factSchoolLabel": "School",
+    "factSchool": "School No. 264, Kyzylorda",
+    "exploreHeading": "Pages of this sketchbook",
+    "cards": {
+      "education": "University, school and completed subjects.",
+      "life": "Hobbies, an achievement and time in nature.",
+      "projects": "Websites for receiving requests and organising meetings.",
+      "plans": "A master's degree abroad, then career growth.",
+      "contact": "Write to me through GitHub."
+    }
+  },
+  "education": {
+    "title": "Education",
+    "lead": "Where I study and what I have learned so far.",
+    "uniHeading": "University",
+    "uniName": "KBTU — Kazakh-British Technical University",
+    "majorLabel": "Major:",
+    "major": "Information Systems",
+    "schoolHeading": "Before university",
+    "school": "School No. 264, Kyzylorda",
+    "subjectsHeading": "Completed subjects",
+    "subjectsLead": "These courses taught me how networks work and how to structure code.",
+    "oopTitle": "Object-Oriented Programming",
+    "oopText": "Taught me how to structure code.",
+    "networksTitle": "Computer Networks",
+    "networksText": "Taught me how networks work.",
+    "popTitle": "Principles of Programming",
+    "popText": "Helped me learn how to structure code."
+  },
+  "life": {
+    "title": "Life outside lectures",
+    "lead": "What I enjoy when I am not studying.",
+    "hobbiesHeading": "Hobbies",
+    "drawing": "Drawing",
+    "swimming": "Swimming",
+    "handicrafts": "Handicrafts",
+    "achievementHeading": "Achievement",
+    "achievementTitle": "2nd place at Inofest",
+    "achievementText": "Inofest is an innovation competition in Kyzylorda. I took 2nd place together with my twin brother, Shakhar Yernur, and our team received a cash prize.",
+    "extraHeading": "Outside the classroom",
+    "hiking": "Hiking in the mountains",
+    "nature": "Spending time in nature with my family"
+  },
+  "projects": {
+    "title": "Projects",
+    "lead": "Real work that shows my skills.",
+    "amHeading": "Websites for Astana Motors",
+    "amText": "I built websites for Astana Motors for receiving requests (applications) and organising meetings.",
+    "amNote": "This project is not public, so there is no link, logo or screenshot here.",
+    "ghHeading": "On GitHub",
+    "ghText": "My GitHub profile:"
+  },
+  "plans": {
+    "title": "Plans",
+    "lead": "My next steps.",
+    "step1Heading": "Master's degree abroad",
+    "step1Text": "After KBTU I plan to continue my studies with a master's degree abroad.",
+    "step2Heading": "Career growth",
+    "step2Text": "After the master's degree I want to grow in my career."
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "Have a question? Write it here — the form prepares a GitHub issue for you.",
+    "formHeading": "Write a message",
+    "warning": "GitHub issues are public. Do not write personal data such as your phone number, address or e-mail.",
+    "nameLabel": "Name or nickname (optional)",
+    "nameHint": "Up to 60 characters. It will be visible in the public issue.",
+    "topicLabel": "Topic",
+    "topicHint": "3–100 characters.",
+    "topicPlaceholder": "For example: a question about the website",
+    "messageLabel": "Message",
+    "messageHint": "10–1000 characters.",
+    "submit": "Send via GitHub",
+    "success": "A pre-filled GitHub issue has opened in a new tab. Review it and submit it from your GitHub account.",
+    "fallbackLink": "Open the GitHub issue page",
+    "profileHeading": "GitHub profile",
+    "profileText": "You can also find me on GitHub.",
+    "privacyHeading": "Privacy",
+    "privacy1": "This site does not use cookies, analytics or trackers. Your language choice is saved only in your browser.",
+    "privacy2": "The contact form does not send anything by itself: it opens a GitHub issue page that you can review and submit from your own GitHub account.",
+    "privacy3": "GitHub issues are public, so please do not write personal data there.",
+    "privacy4": "I do not publish my phone number, address or e-mail on this site."
+  },
+  "form": {
+    "errors": {
+      "topicRequired": "Please enter a topic.",
+      "topicTooShort": "The topic must be at least 3 characters long.",
+      "topicTooLong": "The topic must be no longer than 100 characters.",
+      "messageRequired": "Please write a message.",
+      "messageTooShort": "The message must be at least 10 characters long.",
+      "messageTooLong": "The message must be no longer than 1000 characters.",
+      "nameTooLong": "The name must be no longer than 60 characters."
+    },
+    "issueFrom": "From",
+    "issueFooter": "Prepared with the contact form on the website."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "lead": "This page does not exist or has been moved.",
+    "link": "Back to the home page"
+  }
+}

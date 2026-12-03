@@ -1,0 +1,44 @@
+@startuml use-case
+' TSIS #01 - personal website of Shakhar Yelnur - use-case diagram
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Visitor\n(teacher, student,\nuniversity, employer)" as Visitor
+actor "Owner\n(Shakhar Yelnur)" as Owner
+actor "GitHub" as GitHub <<external system>>
+
+rectangle "Personal website (static, InfinityFree, HTTPS)" {
+  usecase "View home introduction" as UC1
+  usecase "Read education and subjects" as UC2
+  usecase "Read hobbies, achievement,\nextracurricular" as UC3
+  usecase "Read projects" as UC4
+  usecase "Read future plans" as UC5
+  usecase "Navigate between pages" as UC6
+  usecase "Switch language\n(kk / ru / en)" as UC7
+  usecase "Remember chosen language" as UC8
+  usecase "Send message via\ncontact form" as UC9
+  usecase "Validate form input" as UC10
+  usecase "Open GitHub profile" as UC11
+  usecase "Read privacy statement" as UC12
+  usecase "Update content (JSON)\nand deploy" as UC13
+}
+
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC3
+Visitor --> UC4
+Visitor --> UC5
+Visitor --> UC6
+Visitor --> UC7
+Visitor --> UC9
+Visitor --> UC11
+Visitor --> UC12
+
+UC7 ..> UC8 : <<include>>
+UC9 ..> UC10 : <<include>>
+UC9 --> GitHub : opens pre-filled\nnew issue
+UC11 --> GitHub
+
+Owner --> UC13
+Owner --> GitHub : reads issues
+@enduml

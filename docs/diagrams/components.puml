@@ -1,0 +1,73 @@
+@startuml components
+' Component diagram - static multi-page site, no build step
+skinparam componentStyle uml2
+
+node "InfinityFree hosting (HTTPS)" {
+  package "Pages (HTML)" {
+    [index.html] as Home
+    [education.html] as Edu
+    [life.html] as Life
+    [projects.html] as Proj
+    [plans.html] as Plans
+    [contact.html] as ContactPage
+    [404.html] as NotFound
+  }
+
+  package "Presentation" {
+    [css/style.css] as CSS
+  }
+
+  package "Scripts (ES modules)" {
+    [main.js] as Main
+    [i18n.js] as I18n
+    [nav.js] as Nav
+    [contact.js] as Contact
+  }
+
+  package "Content (data)" {
+    database "i18n/en.json" as EN
+    database "i18n/kk.json" as KK
+    database "i18n/ru.json" as RU
+  }
+
+  [.htaccess] as Htaccess
+}
+
+node "Visitor browser" {
+  database "localStorage\n(lang)" as LS
+}
+
+cloud "GitHub" {
+  [Issues of yelnur-website] as Issues
+  [Profile YelnurShh] as Profile
+}
+
+interface "t(key)\nsetLanguage(lang)" as II18n
+interface "validate()\nbuildIssueUrl()" as IContact
+
+Home ..> CSS
+Home ..> Main
+Edu ..> Main
+Life ..> Main
+Proj ..> Main
+Plans ..> Main
+ContactPage ..> Main
+NotFound ..> Main
+
+Main --> Nav : initNav()
+Main --> I18n : initI18n()
+Main --> Contact : initContact()\n(contact page only)
+
+I18n - II18n
+Contact - IContact
+Contact ..> II18n : error messages
+
+I18n ..> EN : fetch
+I18n ..> KK : fetch
+I18n ..> RU : fetch
+I18n ..> LS : read / write
+
+Contact ..> Issues : opens issues/new URL
+ContactPage ..> Profile : link
+Htaccess ..> NotFound : ErrorDocument 404\n+ force HTTPS
+@enduml
