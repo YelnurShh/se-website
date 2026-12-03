@@ -98,7 +98,7 @@ Static multi-page site, no server logic, no build step. The browser loads plain 
 
 ```
 Browser
-  ├─ page.html  (semantic HTML, Kazakh text inside as fallback, data-i18n keys)
+  ├─ page.html  (semantic HTML, English text inside as fallback, data-i18n keys)
   ├─ assets/css/style.css   (custom properties, layout, sketch style)
   └─ assets/js/main.js (ES module, entry)
         ├─ assets/js/i18n.js       load JSON, apply text, remember language
@@ -127,8 +127,8 @@ site/
 Every page uses the same skeleton:
 
 ```
-<html lang="kk">
-  <head> meta charset UTF-8, viewport, CSP meta, <title> and <meta name="description"> (Kazakh text;
+<html lang="en">
+  <head> meta charset UTF-8, viewport, CSP meta, <title> and <meta name="description"> (English text;
          replaced from meta.<page>.title / meta.<page>.description), assets/css/style.css,
          <script type="module" src="assets/js/main.js"> </head>
   <body data-page="<page>">
@@ -162,12 +162,12 @@ URLs are root-absolute (`/assets/…`, `/index.html`, …) instead of relative, 
 
 ## 6. Language-switching mechanism
 
-1. HTML contains Kazakh text and `data-i18n="section.key"` attributes (and `data-i18n-attr` for attributes such as `aria-label` and `placeholder`).
-2. On load, `i18n.js` picks the language in this order: `?lang=` in URL → `localStorage["lang"]` → browser languages (`navigator.languages`, kk/ru/en) → `kk`.
+1. HTML contains English text and `data-i18n="section.key"` attributes (and `data-i18n-attr` for attributes such as `aria-label` and `placeholder`).
+2. On load, `i18n.js` picks the language in this order: `?lang=` in URL → `localStorage["lang"]` → `en` (iteration 3: English is the default for every new visitor; the browser language is no longer used).
 3. It fetches `content/i18n/{lang}.json`, replaces each element's `textContent` (never `innerHTML`), updates `<title>` and meta description (`meta.<page>.*`, `<page>` = `<body data-page>`) and `<html lang>`.
 4. The switcher (three `<button>`s with `aria-pressed`) calls the same function, saves the choice in `localStorage` and in `?lang=` (`history.replaceState`), adds `?lang=` to internal `.html` links and updates text without reload.
 5. Validation messages in `contact.js` are read from the same dictionary.
-6. If the dictionary cannot be loaded, the Kazakh dictionary is used (if that fails too, the Kazakh text from the HTML stays) and a small notice is shown (graceful failure, AC-05). A missing key leaves the element's current text unchanged.
+6. If the dictionary cannot be loaded, the English dictionary is used (if that fails too, the English text from the HTML stays) and a small notice is shown (graceful failure, AC-05). A missing key leaves the element's current text unchanged.
 7. A unit test checks that `kk.json`, `ru.json` and `en.json` have exactly the same keys and no empty values.
 
 ## 7. Storage approach
@@ -182,7 +182,7 @@ URLs are root-absolute (`/assets/…`, `/index.html`, …) instead of relative, 
 **DD-01 — Runtime JSON dictionaries instead of three copies of every page.**
 - Pros: one HTML structure, content separate from presentation, easy key-parity test, switch without reload, different from brother's approach.
 - Cons: needs JavaScript; brief flash of Kazakh before a Russian or English dictionary loads; search engines mainly see Kazakh.
-- Mitigation: Kazakh fallback in HTML, so every page is readable without JavaScript.
+- Mitigation: English fallback in HTML, so every page is readable without JavaScript.
 
 **DD-02 — Multi-page static site without a build step.**
 - Pros: works on InfinityFree free plan, each page has its own URL and title, simple to deploy by FTP, easy to explain at the demo.

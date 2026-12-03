@@ -29,7 +29,7 @@ The test script loads it like this:
 No local path is stored in the repository. Other variables (`BASE_URL`, `BROWSERS`, `SHOT_DIR`,
 `CHROMIUM_EXECUTABLE`) are described at the top of `tests/e2e/site.e2e.mjs` and in `docs/testing.md`.
 
-Opening the HTML files directly with `file://` shows the Kazakh text, but language switching needs
+Opening the HTML files directly with `file://` shows the English text, but language switching needs
 the server because the dictionaries are loaded with `fetch`.
 
 ## Structure
@@ -52,9 +52,10 @@ docs/                       requirements, design, privacy, diagrams (not deploye
 
 Each translatable element has `data-i18n="section.key"` (text) or
 `data-i18n-attr="aria-label:section.key; placeholder:section.key"` (attributes). The HTML already contains
-the Kazakh text, so the page is readable even without JavaScript.
+the English text, so the page is readable even without JavaScript.
 
-On load, `i18n.js` picks the language from `?lang=` → `localStorage["lang"]` → browser language → Kazakh,
+On load, `i18n.js` picks the language from `?lang=` → `localStorage["lang"]` → English (the default for every
+new visitor, whatever the browser language; owner decision after the review of the deployed site),
 fetches `content/i18n/<lang>.json` and fills every marked element with `textContent` (never `innerHTML`).
 It also sets `<html lang>`, the page title and the meta description (`meta.<page>.*`, where `<page>` is
 `<body data-page>`). If a dictionary fails to load, the Kazakh version is used and a short notice is shown.

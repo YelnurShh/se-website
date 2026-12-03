@@ -138,7 +138,7 @@ test('AC-09 NFR-05: title, body and whole URL are length-limited, also for long 
   assert.ok(parseIssue(tight).body.length > 0);
 });
 
-test('D-05 AC-09: fallback issue labels (no dictionary loaded yet) are exactly the Kazakh dictionary values', () => {
-  assert.equal(FALLBACK_LABELS.from, dict('kk').form.issueFrom);
-  assert.equal(FALLBACK_LABELS.footer, dict('kk').form.issueFooter);
+test('D-05 AC-09: fallback issue labels (no dictionary loaded yet) are exactly the English dictionary values', () => {
+  assert.equal(FALLBACK_LABELS.from, dict('en').form.issueFrom);
+  assert.equal(FALLBACK_LABELS.footer, dict('en').form.issueFooter);
 });

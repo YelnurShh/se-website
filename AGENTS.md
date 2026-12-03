@@ -37,7 +37,7 @@ JSON translations.
 ## Conventions
 
 - Every visible string lives in `content/i18n/{kk,ru,en}.json` with the **same keys** in all three files.
-  HTML contains the Kazakh text as fallback plus `data-i18n` / `data-i18n-attr` keys.
+  HTML contains the English text as fallback plus `data-i18n` / `data-i18n-attr` keys. English is the default language.
 - Page titles and descriptions: `meta.<page>.title|description`, `<page>` = `<body data-page>`.
 - Header, nav, notice and footer markup is identical on every page (no templating; `404.html` differs only in its
   root-absolute URLs). Change all pages together.
@@ -55,7 +55,7 @@ JSON translations.
 - AC-02 Navigation reaches Education, Life, Projects, Plans and Contact from any page.
 - AC-03 Choosing ҚАЗ translates all text, buttons and title; `<html lang="kk">`.
 - AC-04 A language chosen on one page is used on the next page.
-- AC-05 If a dictionary cannot be loaded, readable (Kazakh) text stays and a short notice is shown.
+- AC-05 If a dictionary cannot be loaded, readable (English) text stays and a short notice is shown.
 - AC-06 At 375 px there is no horizontal scroll and the menu button opens the navigation.
 - AC-07 First Tab stop is the skip link; focus always visible; everything reachable by keyboard.
 - AC-08 Automated accessibility checks (Playwright) find no serious problems.

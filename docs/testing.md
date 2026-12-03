@@ -347,3 +347,15 @@ Hosting limitations observed:
   The site itself still sets no cookie; the privacy text already says that the host may set a technical cookie.
 - **H-03** After many requests in a short time the host may refuse connections for a while, so the deployed tests are
   run one browser at a time.
+
+## 7. Run 7 (iteration 3: owner review — English as the default language)
+
+After reviewing the deployed site I decided that every new visitor should see English first. Changes:
+`DEFAULT_LANG = 'en'`; `pickLanguage` uses `?lang=` → stored choice → English (the browser language is no longer
+used); the fallback text in all seven HTML files is now the English dictionary text (`<html lang="en">`, title,
+description, every `data-i18n` element, ENG button pressed); `FALLBACK_LABELS` (D-05) are the English labels.
+Tests changed to the new requirement (not weakened): pickLanguage order, AC-05 fallback (English, both unit tests and
+the browser test), AC-05 no-JS pages (English), AC-04 new visitors with ru/de/kk browsers start in English, D-05
+labels (English). One check was made stricter: every `data-i18n` fallback text in the HTML must equal `en.json`.
+Result: `npm test` 32/32 (`evidence/test_unit_run7.log`); `npm run test:e2e` 50 tests, 48 pass, 0 fail,
+2 skipped (AC-15, deployed only) (`evidence/test_e2e_run7.log`, screenshots `evidence/screenshots_run7/`).

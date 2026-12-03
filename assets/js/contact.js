@@ -10,11 +10,11 @@ export const LIMITS = Object.freeze({
 });
 /**
  * Issue labels used while no dictionary is loaded yet (slow host) or at all. The HTML fallback text of the
- * site is Kazakh, so these are the Kazakh dictionary values (a unit test keeps them equal to kk.json). D-05.
+ * site is English, so these are the English dictionary values (a unit test keeps them equal to en.json). D-05.
  */
 export const FALLBACK_LABELS = Object.freeze({
-  from: 'Кімнен',
-  footer: 'Сайттағы байланыс формасы арқылы дайындалды.'
+  from: 'From',
+  footer: 'Prepared with the contact form on the website.'
 });
 export const MAX_TITLE_LENGTH = 100;
 export const MAX_BODY_LENGTH = 1200;

@@ -43,7 +43,7 @@ In scope:
 | R-01 | Site looks similar to the twin brother's site | Different visual style, multi-page structure, different language mechanism; compare before release |
 | R-02 | AI-generated text adds invented facts | Every text checked against `docs/context.md`; review step before each commit |
 | R-03 | Poor Kazakh/Russian translation | I review all translations myself; one native speaker in manual testing |
-| R-04 | JSON dictionary fails to load (network, wrong path on host) | Kazakh text is already in the HTML as fallback |
+| R-04 | JSON dictionary fails to load (network, wrong path on host) | English text is already in the HTML as fallback (Kazakh before iteration 3) |
 | R-05 | InfinityFree limits (free SSL delay, caching, file manager issues) | Deploy early, check HTTPS, keep a source backup in GitHub |
 | R-06 | Accidental leak of private data in repo or commits | Privacy checklist, search repo for phone/e-mail patterns before release |
 
@@ -68,7 +68,7 @@ In scope:
 | FR-06 | The Plans page shows future plans: master's degree abroad, then career growth. |
 | FR-07 | Every page has the same main navigation to all six pages and marks the current page. |
 | FR-08 | Every page has a language switcher (kk / ru / en) that translates all text, navigation, buttons, validation messages, page title and meta description without reloading. |
-| FR-09 | The chosen language is remembered when the visitor moves to another page or returns later. |
+| FR-09 | The chosen language is remembered when the visitor moves to another page or returns later. A new visitor sees English first (changed in iteration 3 after my review of the deployed site; before: browser language, then Kazakh). |
 | FR-10 | The Contact page has a form (optional name or nickname, topic, message) that validates input and opens a pre-filled GitHub "new issue" page in the site repository. |
 | FR-11 | The Contact page shows the GitHub profile link and a short privacy statement. |
 | FR-12 | Unknown URLs show a custom 404 page with a link back to Home. |
@@ -95,7 +95,7 @@ In scope:
 **US-02** — As a Kazakh-speaking visitor, I want to switch the site to Kazakh, so that I can read it in my language.
 - AC-03: Given I am on any page, When I choose "ҚАЗ", Then all visible text, buttons and the page title change to Kazakh and `<html lang>` becomes `kk`.
 - AC-04: Given I chose Russian on one page, When I open another page, Then it is shown in Russian.
-- AC-05: Given a dictionary file cannot be loaded, When I switch language, Then the Kazakh text stays visible and a short message is shown instead of an empty page.
+- AC-05: Given a dictionary file cannot be loaded, When I switch language, Then the English text stays visible and a short message is shown instead of an empty page. (Changed in iteration 3: the fallback was Kazakh.)
 
 **US-03** — As a mobile visitor, I want the site to be readable on my phone, so that I do not need to zoom.
 - AC-06: Given a 375 px wide screen, When I open any page, Then there is no horizontal scroll and the menu button opens the navigation.

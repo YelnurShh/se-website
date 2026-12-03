@@ -3,7 +3,7 @@
 // Text is only ever written with textContent / setAttribute, never innerHTML.
 
 export const SUPPORTED_LANGS = Object.freeze(['kk', 'ru', 'en']);
-export const DEFAULT_LANG = 'kk';
+export const DEFAULT_LANG = 'en';
 export const STORAGE_KEY = 'lang';
 export const CHANGE_EVENT = 'i18n:change';
 
@@ -15,12 +15,11 @@ export function normalizeLang(value) {
 }
 
 /**
- * Picks the language: ?lang= in the URL, then the stored choice, then the browser languages,
- * then Kazakh. Unknown values are skipped, so the final fallback is always DEFAULT_LANG.
+ * Picks the language: ?lang= in the URL, then the visitor's stored choice, otherwise English (owner decision:
+ * English is the default for every new visitor, whatever the browser language). Unknown values are skipped.
  */
-export function pickLanguage({ query = null, stored = null, browser = [] } = {}) {
-  const fromBrowser = (Array.isArray(browser) ? browser : [browser]).map(normalizeLang).find(Boolean);
-  return normalizeLang(query) ?? normalizeLang(stored) ?? fromBrowser ?? DEFAULT_LANG;
+export function pickLanguage({ query = null, stored = null } = {}) {
+  return normalizeLang(query) ?? normalizeLang(stored) ?? DEFAULT_LANG;
 }
 
 /** Looks up a dotted key ("nav.home") in a dictionary. Returns a string or undefined. */
@@ -159,8 +158,8 @@ function markLanguage(doc, lang) {
 }
 
 /**
- * Loads and applies a language. If the file cannot be loaded, Kazakh is used instead
- * (or the Kazakh text already in the HTML stays) and a short notice is shown.
+ * Loads and applies a language. If the file cannot be loaded, English is used instead
+ * (or the English text already in the HTML stays) and a short notice is shown.
  */
 export async function setLanguage(lang, { doc = document, persist = true } = {}) {
   const id = ++requestId;
@@ -184,12 +183,12 @@ export async function setLanguage(lang, { doc = document, persist = true } = {})
   if (id !== requestId) return state.lang; // a newer request won
 
   if (dict) applyTranslations(doc, dict, code);
-  else doc.documentElement.lang = DEFAULT_LANG; // the HTML fallback text is Kazakh
+  else doc.documentElement.lang = DEFAULT_LANG; // the HTML fallback text is English
 
   state.lang = code;
   state.dict = dict;
   markLanguage(doc, code);
-  // "loaded" once a dictionary is applied, "fallback" when the Kazakh HTML text stays; used by the browser tests.
+  // "loaded" once a dictionary is applied, "fallback" when the English HTML text stays; used by the browser tests.
   doc.documentElement.dataset.i18nState = dict ? (failed ? 'fallback' : 'loaded') : 'fallback';
 
   const notice = doc.getElementById('i18n-notice');
@@ -205,6 +204,5 @@ export function initI18n(doc = document) {
     button.addEventListener('click', () => setLanguage(button.dataset.lang, { doc }));
   });
   const query = new URLSearchParams(window.location.search).get('lang');
-  const browser = navigator.languages?.length ? navigator.languages : [navigator.language];
-  return setLanguage(pickLanguage({ query, stored: readStored(), browser }), { doc });
+  return setLanguage(pickLanguage({ query, stored: readStored() }), { doc });
 }

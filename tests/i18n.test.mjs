@@ -19,15 +19,15 @@ test('FR-08 FR-09: normalizeLang accepts kk/ru/en in any case or region form and
   }
 });
 
-test('FR-09 AC-04: pickLanguage order is ?lang= > stored choice > browser languages > Kazakh', () => {
-  assert.equal(pickLanguage({ query: 'en', stored: 'ru', browser: ['kk'] }), 'en');
-  assert.equal(pickLanguage({ query: null, stored: 'ru', browser: ['en-US'] }), 'ru');
-  assert.equal(pickLanguage({ query: 'xx', stored: 'ru', browser: ['en'] }), 'ru', 'unknown query is skipped');
-  assert.equal(pickLanguage({ stored: 'de', browser: ['fr-FR', 'ru-RU', 'en'] }), 'ru', 'first supported browser language');
-  assert.equal(pickLanguage({ browser: 'en-GB' }), 'en', 'a single string is accepted');
-  assert.equal(pickLanguage({ browser: ['fr', 'de'] }), DEFAULT_LANG);
-  assert.equal(pickLanguage(), 'kk');
-  assert.equal(DEFAULT_LANG, 'kk');
+test('FR-09 AC-04: pickLanguage order is ?lang= > stored choice > English (browser language is not used)', () => {
+  assert.equal(pickLanguage({ query: 'kk', stored: 'ru' }), 'kk');
+  assert.equal(pickLanguage({ query: null, stored: 'ru' }), 'ru');
+  assert.equal(pickLanguage({ query: 'xx', stored: 'kk' }), 'kk', 'unknown query is skipped');
+  assert.equal(pickLanguage({ query: 'RU-ru' }), 'ru', 'case and region are normalised');
+  assert.equal(pickLanguage({ stored: 'de' }), 'en', 'unknown stored value is skipped');
+  assert.equal(pickLanguage({ browser: ['ru-RU', 'kk'] }), 'en', 'a Russian or Kazakh browser still starts in English');
+  assert.equal(pickLanguage(), 'en');
+  assert.equal(DEFAULT_LANG, 'en');
 });
 
 test('FR-08: lookup resolves dotted keys, returns only strings and ignores prototype keys', () => {
@@ -135,10 +135,14 @@ test('FR-08 NFR-07: every data-i18n / data-i18n-attr key and every page title ex
     for (const lang of LANGS) {
       for (const key of keys) if (lookup(dicts[lang], key) === undefined) problems.push(`${file} ${lang}:${key}`);
     }
-    // The Kazakh fallback in the HTML title equals the kk dictionary title.
+    // The English fallback in the HTML equals the en dictionary: title, description and every data-i18n text.
+    const unescape = (s) => s.replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
     const title = html.match(/<title[^>]*>([^<]*)<\/title>/)?.[1];
-    assert.equal(title, dicts.kk.meta[page].title, `${file} <title> fallback is the Kazakh title`);
-    assert.match(html, /<html lang="kk">/, `${file} declares lang="kk"`);
+    assert.equal(unescape(title), dicts.en.meta[page].title, `${file} <title> fallback is the English title`);
+    assert.match(html, /<html lang="en">/, `${file} declares lang="en"`);
+    for (const m of html.matchAll(/<(\w+)[^>]*\sdata-i18n="([^"]+)"[^>]*>([^<]*)<\/\1>/g)) {
+      if (unescape(m[3]) !== lookup(dicts.en, m[2])) problems.push(`${file} fallback text of ${m[2]} is not the English text`);
+    }
   }
   assert.deepEqual(problems, []);
 });

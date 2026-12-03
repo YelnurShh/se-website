@@ -21,9 +21,9 @@ function diskFetch(broken = new Set(), calls = []) {
 
 function pageElements() {
   return {
-    h1: new FakeElement('h1', { dataset: { i18n: 'home.title' }, text: 'Шахар Елнұр' }),
-    notice: new FakeElement('p', { id: 'i18n-notice', dataset: { i18n: 'common.loadError' }, text: 'kk notice', attrs: { hidden: '' } }),
-    buttons: ['kk', 'ru', 'en'].map((l) => new FakeElement('button', { dataset: { lang: l }, attrs: { 'aria-pressed': String(l === 'kk') } })),
+    h1: new FakeElement('h1', { dataset: { i18n: 'home.title' }, text: 'Shakhar Yelnur' }),
+    notice: new FakeElement('p', { id: 'i18n-notice', dataset: { i18n: 'common.loadError' }, text: 'en notice', attrs: { hidden: '' } }),
+    buttons: ['kk', 'ru', 'en'].map((l) => new FakeElement('button', { dataset: { lang: l }, attrs: { 'aria-pressed': String(l === 'en') } })),
     link: new FakeElement('a', { attrs: { href: 'education.html' } }),
     external: new FakeElement('a', { attrs: { href: 'https://github.com/YelnurShh', target: '_blank' } })
   };
@@ -40,7 +40,7 @@ test('FR-08: loadDictionary fetches content/i18n/<lang>.json, caches it and reje
   await assert.rejects(loadDictionary('ru', diskFetch(new Set(['ru']))), /HTTP 404/);
 });
 
-test('AC-05: when every dictionary fails (kk too), the Kazakh HTML text stays, lang="kk" and the notice shows', async (t_) => {
+test('AC-05: when every dictionary fails (en too), the English HTML text stays, lang="en" and the notice shows', async (t_) => {
   t_.mock.method(console, 'warn', () => {});
   const original = globalThis.fetch;
   globalThis.fetch = async () => { throw new TypeError('network down'); };
@@ -48,17 +48,17 @@ test('AC-05: when every dictionary fails (kk too), the Kazakh HTML text stays, l
     const el = pageElements();
     const doc = fakeDocument({ elements: [el.h1, el.notice, ...el.buttons] });
     const result = await setLanguage('ru', { doc, persist: false });
-    assert.equal(result, 'kk');
-    assert.equal(doc.documentElement.lang, 'kk');
-    assert.equal(el.h1.textContent, 'Шахар Елнұр', 'HTML fallback text untouched');
+    assert.equal(result, 'en');
+    assert.equal(doc.documentElement.lang, 'en');
+    assert.equal(el.h1.textContent, 'Shakhar Yelnur', 'HTML fallback text untouched');
     assert.equal(el.notice.hidden, false);
-    assert.deepEqual(el.buttons.map((b) => b.getAttribute('aria-pressed')), ['true', 'false', 'false']);
+    assert.deepEqual(el.buttons.map((b) => b.getAttribute('aria-pressed')), ['false', 'false', 'true']);
   } finally {
     globalThis.fetch = original;
   }
 });
 
-test('AC-05 R-04: when a dictionary cannot be loaded, Kazakh is used and the notice is shown', async (t_) => {
+test('AC-05 R-04: when a dictionary cannot be loaded, English is used and the notice is shown', async (t_) => {
   const warn = t_.mock.method(console, 'warn', () => {});
   const original = globalThis.fetch;
   globalThis.fetch = diskFetch(new Set(['ru']));
@@ -67,16 +67,16 @@ test('AC-05 R-04: when a dictionary cannot be loaded, Kazakh is used and the not
     const doc = fakeDocument({ page: 'home', elements: [el.h1, el.notice, ...el.buttons, el.link, el.external] });
     const result = await setLanguage('ru', { doc, persist: false });
 
-    assert.equal(result, 'kk');
-    assert.equal(currentLang(), 'kk');
-    assert.equal(doc.documentElement.lang, 'kk');
-    assert.equal(el.h1.textContent, dict('kk').home.title, 'readable Kazakh text stays');
+    assert.equal(result, 'en');
+    assert.equal(currentLang(), 'en');
+    assert.equal(doc.documentElement.lang, 'en');
+    assert.equal(el.h1.textContent, dict('en').home.title, 'readable English text stays');
     assert.equal(el.notice.hidden, false, 'notice is shown');
-    assert.equal(el.notice.textContent, dict('kk').common.loadError);
+    assert.equal(el.notice.textContent, dict('en').common.loadError);
     assert.equal(doc.documentElement.dataset.i18nState, 'fallback', 'loading finished, fallback used');
-    assert.deepEqual(el.buttons.map((b) => b.getAttribute('aria-pressed')), ['true', 'false', 'false']);
+    assert.deepEqual(el.buttons.map((b) => b.getAttribute('aria-pressed')), ['false', 'false', 'true']);
     assert.equal(doc.events.at(-1).type, CHANGE_EVENT);
-    assert.deepEqual(doc.events.at(-1).detail, { lang: 'kk', failed: true });
+    assert.deepEqual(doc.events.at(-1).detail, { lang: 'en', failed: true });
     assert.ok(warn.mock.callCount() >= 1, 'the failure is logged with console.warn, not thrown');
   } finally {
     globalThis.fetch = original;

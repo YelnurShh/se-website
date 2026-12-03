@@ -305,8 +305,8 @@ for (const browserName of BROWSERS) {
         await waitLang(second, 'ru');
         assert.equal(await second.title(), dicts.ru.meta.contact.title);
       } finally { await close(); }
-      // A new visitor with a Russian browser gets Russian; an unknown locale gets Kazakh.
-      for (const [locale, expected] of [['ru-RU', 'ru'], ['de-DE', 'kk'], ['kk-KZ', 'kk']]) {
+      // Owner decision: every new visitor starts in English, whatever the browser language.
+      for (const [locale, expected] of [['ru-RU', 'en'], ['de-DE', 'en'], ['kk-KZ', 'en']]) {
         const v = await open(browser, null, { locale });
         try {
           await v.page.goto(url('plans.html'));
@@ -315,7 +315,7 @@ for (const browserName of BROWSERS) {
       }
     });
 
-    test(`[${browserName}] AC-05 R-04: a missing dictionary keeps readable Kazakh text and shows a short notice`, async () => {
+    test(`[${browserName}] AC-05 R-04: a missing dictionary falls back to readable English text and shows a short notice`, async () => {
       const { page, close } = await open(browser, 'index.html', {
         lang: 'kk',
         init: (p) => p.route(/\/content\/i18n\/ru\.json/, (route) => route.fulfill({ status: 404, body: 'missing' }))
@@ -325,26 +325,26 @@ for (const browserName of BROWSERS) {
         assert.equal(await notice.isVisible(), false, 'no notice while everything works');
         await page.click('button[data-lang="ru"]');
         await notice.waitFor({ state: 'visible', timeout: 5000 });
-        assert.equal(await notice.innerText(), dicts.kk.common.loadError);
+        assert.equal(await notice.innerText(), dicts.en.common.loadError);
         assert.equal(await notice.getAttribute('role'), 'status');
-        assert.equal(await page.evaluate(() => document.documentElement.lang), 'kk');
-        assert.equal(await page.locator('h1').innerText(), dicts.kk.home.title);
+        assert.equal(await page.evaluate(() => document.documentElement.lang), 'en');
+        assert.equal(await page.locator('h1').innerText(), dicts.en.home.title);
         assert.ok((await page.locator('main').innerText()).length > 100, 'page is not empty');
         // A working language afterwards hides the notice again.
-        await switchTo(page, 'en');
+        await switchTo(page, 'kk');
         assert.equal(await notice.isVisible(), false);
       } finally { await close(); }
     });
 
-    test(`[${browserName}] AC-05 NFR-08: without JavaScript every page shows the Kazakh HTML text and working navigation`, async () => {
+    test(`[${browserName}] AC-05 NFR-08: without JavaScript every page shows the English HTML text and working navigation`, async () => {
       const { page, close } = await open(browser, null, { javaScriptEnabled: false, viewport: VIEWPORTS.mobile });
       try {
         for (const p of PAGES) {
           const res = await page.goto(url(p.file));
           assert.equal(res.status(), 200);
-          assert.equal(await page.evaluate(() => document.documentElement.lang), 'kk');
-          assert.equal(await page.title(), dicts.kk.meta[p.page].title);
-          assert.equal(await page.locator('h1').innerText(), dicts.kk[p.page].title, `${p.file}: Kazakh h1`);
+          assert.equal(await page.evaluate(() => document.documentElement.lang), 'en');
+          assert.equal(await page.title(), dicts.en.meta[p.page].title);
+          assert.equal(await page.locator('h1').innerText(), dicts.en[p.page].title, `${p.file}: English h1`);
           assert.equal(await page.locator('nav a:visible').count(), 6, `${p.file}: all nav links visible without JS`);
           assert.equal(await page.locator('.menu-toggle').isVisible(), false, 'menu button hidden without JS');
           const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -670,7 +670,7 @@ for (const browserName of BROWSERS) {
       } finally { await close(); }
     });
 
-    test(`[${browserName}] D-05 AC-09: a form sent before the dictionary has loaded (slow host) uses the Kazakh labels of the page`, async () => {
+    test(`[${browserName}] D-05 AC-09: a form sent before the dictionary has loaded (slow host) uses the English labels of the page`, async () => {
       const { page, context, close } = await open(browser, null, { init: stubWindowOpen });
       try {
         // Every dictionary answers only after 3 s, like a slow free host.
@@ -688,7 +688,7 @@ for (const browserName of BROWSERS) {
         const opened = await page.evaluate(() => window.__opened);
         assert.equal(opened.length, 1, 'window.open called once');
         assert.equal(new URL(opened[0][0]).searchParams.get('body'),
-          `Сәлеметсіз бе, сайтыңыз туралы сұрағым бар.\n\n${dicts.kk.form.issueFrom}: Әлия\n\n---\n${dicts.kk.form.issueFooter}`);
+          `Сәлеметсіз бе, сайтыңыз туралы сұрағым бар.\n\n${dicts.en.form.issueFrom}: Әлия\n\n---\n${dicts.en.form.issueFooter}`);
       } finally { await close(); }
     });
 

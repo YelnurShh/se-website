@@ -54,7 +54,7 @@ export function fakeDocument({ page = 'home', elements = [] } = {}) {
     }
   };
   return {
-    documentElement: { lang: 'kk', dataset: {} },
+    documentElement: { lang: 'en', dataset: {} },
     body: { dataset: { page } },
     title: 'old title',
     meta,
