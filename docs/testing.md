@@ -359,3 +359,16 @@ the browser test), AC-05 no-JS pages (English), AC-04 new visitors with ru/de/kk
 labels (English). One check was made stricter: every `data-i18n` fallback text in the HTML must equal `en.json`.
 Result: `npm test` 32/32 (`evidence/test_unit_run7.log`); `npm run test:e2e` 50 tests, 48 pass, 0 fail,
 2 skipped (AC-15, deployed only) (`evidence/test_e2e_run7.log`, screenshots `evidence/screenshots_run7/`).
+
+### 7.1 Deployed site after iteration 3 (commit ec31796 uploaded through the File Manager)
+
+| Run | Log | Tests | Pass | Fail | Notes |
+|-----|-----|-------|------|------|-------|
+| Deployed 5 (Chrome) | `test_e2e_deployed_run5_chrome.log` | 25 | 22 | 3 | The host answered one request with `502 Bad Gateway` and two pages timed out (H-03); FR-12 AC-16 also includes H-01. |
+| Deployed 5 (Chromium) | `test_e2e_deployed_run5_chromium.log` | 25 | 24 | 1 | Only FR-12 AC-16 (H-01). |
+| Deployed 6 (Chrome) | `test_e2e_deployed_run6_chrome.log` | 25 | 8 | 17 | The test computer lost its internet connection during the run (`ERR_INTERNET_DISCONNECTED`). Not a site result. |
+| Deployed 7 (Chrome) | `test_e2e_deployed_run7_chrome.log` | 25 | 0 | 25 | Same: no internet on the test computer for the whole run. Not a site result. |
+| Deployed 8 (Chrome) | `test_e2e_deployed_run8_chrome.log` | 25 | 24 | 1 | Only FR-12 AC-16 (H-01). |
+
+Final deployed result for iteration 3: 24/25 in Chrome (run 8) and 24/25 in Chromium (run 5); the only failing check is
+the host limitation H-01. Screenshots: `evidence/screenshots_deployed_run5/`.
