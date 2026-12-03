@@ -73,6 +73,7 @@ test('AC-05 R-04: when a dictionary cannot be loaded, Kazakh is used and the not
     assert.equal(el.h1.textContent, dict('kk').home.title, 'readable Kazakh text stays');
     assert.equal(el.notice.hidden, false, 'notice is shown');
     assert.equal(el.notice.textContent, dict('kk').common.loadError);
+    assert.equal(doc.documentElement.dataset.i18nState, 'fallback', 'loading finished, fallback used');
     assert.deepEqual(el.buttons.map((b) => b.getAttribute('aria-pressed')), ['true', 'false', 'false']);
     assert.equal(doc.events.at(-1).type, CHANGE_EVENT);
     assert.deepEqual(doc.events.at(-1).detail, { lang: 'kk', failed: true });
@@ -91,6 +92,7 @@ test('AC-03 AC-04 FR-08: setLanguage applies a working language, hides the notic
     const result = await setLanguage('en', { doc, persist: false });
     assert.equal(result, 'en');
     assert.equal(doc.documentElement.lang, 'en');
+    assert.equal(doc.documentElement.dataset.i18nState, 'loaded', 'loading finished');
     assert.equal(doc.title, dict('en').meta.home.title);
     assert.equal(el.h1.textContent, 'Shakhar Yelnur');
     assert.equal(el.notice.hidden, true);

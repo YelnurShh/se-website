@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   ISSUE_URL, LIMITS, MAX_TITLE_LENGTH, MAX_BODY_LENGTH, MAX_URL_LENGTH,
-  charCount, normalizeInput, truncate, validateContact, buildIssueBody, buildIssueUrl
+  FALLBACK_LABELS, charCount, normalizeInput, truncate, validateContact, buildIssueBody, buildIssueUrl
 } from '../assets/js/contact.js';
 import { lookup } from '../assets/js/i18n.js';
 import { LANGS, dict } from './helpers.mjs';
@@ -136,4 +136,9 @@ test('AC-09 NFR-05: title, body and whole URL are length-limited, also for long 
   const tight = buildIssueUrl({ topic: 'Сұрақ', message: 'Қ'.repeat(500) }, { maxUrlLength: 600 });
   assert.ok(tight.length <= 600, `custom limit respected (${tight.length})`);
   assert.ok(parseIssue(tight).body.length > 0);
+});
+
+test('D-05 AC-09: fallback issue labels (no dictionary loaded yet) are exactly the Kazakh dictionary values', () => {
+  assert.equal(FALLBACK_LABELS.from, dict('kk').form.issueFrom);
+  assert.equal(FALLBACK_LABELS.footer, dict('kk').form.issueFooter);
 });

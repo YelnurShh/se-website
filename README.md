@@ -4,7 +4,7 @@ Personal website for KBTU Software Engineering, TSIS #01. A static, multi-page s
 "paper and ink" sketchbook style, available in Kazakh, Russian and English (switchable on every page).
 
 - No frameworks, no build step, no runtime dependencies: plain HTML, CSS and JavaScript ES modules.
-- Hosting: InfinityFree free subdomain over HTTPS (subdomain not chosen yet).
+- Hosting: InfinityFree free subdomain over HTTPS: https://sh-yelnur.infinityfreeapp.com/
 - Repository: https://github.com/YelnurShh/se-website
 
 ## Run locally
@@ -71,6 +71,11 @@ and sends nothing. GitHub issues are public — the form warns about that.
 Upload these files to `htdocs/`: all `*.html`, `.htaccess`, `assets/`, `content/`.
 Do not upload `docs/`, `tests/`, `scripts/`, `node_modules/`, `package.json` or Markdown files.
 Then open the site with `http://` and check that it redirects to `https://`.
+
+Deployed-site tests: `BASE_URL=https://sh-yelnur.infinityfreeapp.com/ npm run test:e2e`. The free host answers a new
+visitor with a JavaScript check page that sets a technical `__test` cookie; the test suite passes this check once per
+browser and then reuses the cookie. Use `BROWSERS=chrome` or `BROWSERS=chromium` to test one browser at a time,
+because the host may refuse connections for a while after many requests.
 
 ## License
 

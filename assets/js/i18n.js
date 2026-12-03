@@ -189,6 +189,8 @@ export async function setLanguage(lang, { doc = document, persist = true } = {})
   state.lang = code;
   state.dict = dict;
   markLanguage(doc, code);
+  // "loaded" once a dictionary is applied, "fallback" when the Kazakh HTML text stays; used by the browser tests.
+  doc.documentElement.dataset.i18nState = dict ? (failed ? 'fallback' : 'loaded') : 'fallback';
 
   const notice = doc.getElementById('i18n-notice');
   if (notice) notice.hidden = !failed;

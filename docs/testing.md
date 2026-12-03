@@ -198,6 +198,7 @@ Other requirements covered by runs 1, 2, 3 and 4:
 | D-03 | Low | NFR-04, NFR-06 vs AC-07 | `404.html`, E2E test `NFR-04 NFR-06: every internal link and asset returns 200…` (Chrome and Chromium) | `'404 http://127.0.0.1:50733/no-such-page-e2e.html?lang=kk'` in the list of failed links. Found in run 2, caused by the D-02 fix: the 404 page's skip link now points at the 404 page itself (as AC-07 requires), and the link checker fetches every `a[href]` with the `#hash` removed, so it requests the 404 URL and gets HTTP 404. The two tests cannot both pass for any skip link on a page that is itself served with status 404. | **Fixed in run 3** (see 3.3) |
 
 | D-04 | Low | FR-07, NFR-02 (unit test) vs AC-07 / task rule "root-absolute URLs in 404.html" | `404.html`, unit test `FR-07 NFR-02: header, navigation, language switcher and footer markup are identical on all pages` | `AssertionError: 404.html header` — expected `<a class="brand" href="index.html">` and `href="index.html"` … `href="contact.html"` (as in `index.html`), actual `href="/index.html"` … `href="/contact.html"`. Found in run 3, caused by the D-03 fix: the test requires byte-identical header/footer markup on all seven pages, while `404.html` must now use root-absolute URLs and the other pages keep relative ones. | **Fixed in run 4** (test change, see 3.4) |
+| D-05 | Low | AC-09, FR-10 | `assets/js/contact.js`, deployed site (first deployed run, Chrome and Chromium) | `AC-09 … (kk)`: expected issue body `…Кімнен: Әлия … Сайттағы байланыс формасы арқылы дайындалды.`, actual `…From: Әлия … Prepared with the contact form on the website.` On the slower host the Kazakh page is already marked `kk` in the HTML while `kk.json` is still loading; a form sent in that moment used the English default labels of `buildIssueBody`. | **Fixed in run 6** (see 3.5) |
 
 In run 1 both defects failed in both browsers, so they counted as 4 failed test runs. In run 2 only D-03 fails (2 test runs).
 In run 3 only D-04 fails (1 unit test). In run 4 nothing fails.
@@ -283,6 +284,19 @@ Run 4 (decision by the author: option (a)): the test compares the header and foo
 the leading `/` of local URLs (`raw.replace(/(href|src)="\/(?!\/)/g, '$1="')`, only for `404.html`); all other
 characters must still be identical. Root-absolute URLs in `404.html` stay enforced by the AC-15 static test. The
 main pages keep relative URLs (`file://` still works). Result: `npm test` 31/31 pass. **D-04 fixed.**
+
+### 3.5 D-05 — root cause and fix
+
+Found only on the deployed site (`evidence/test_e2e_deployed_run2.log`), never locally, because the local server
+answers in a few milliseconds. `contact.js` passed `t('form.issueFrom')` / `t('form.issueFooter')` to
+`buildIssueBody`; before any dictionary is loaded `t()` returns `undefined` and the English defaults were used,
+although the page text (Kazakh HTML fallback) is Kazakh. Fix: `FALLBACK_LABELS` in `contact.js` holds the Kazakh
+labels and is used while no dictionary is loaded; a unit test keeps it equal to `kk.json`. New browser test
+`D-05 AC-09` delays every dictionary by 3 s and sends the form at once: it failed before the fix
+(`evidence/test_e2e_D-05_before_fix.log`, actual `From: Әлия`) and passes after it (`test_e2e_D-05_after_fix.log`).
+`i18n.js` now also sets `data-i18n-state` on `<html>` ("loaded" / "fallback") when the dictionary request has
+finished; `waitLang` in the browser tests waits for it, so the tests no longer race the dictionary download.
+Run 6 (local): `npm test` 32/32; `npm run test:e2e` 50 tests, 48 pass, 0 fail, 2 skipped (AC-15).
 
 ## 4. Observations (not failures)
 

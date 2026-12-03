@@ -26,7 +26,7 @@ are written with Playwright only (no axe).
 - Astana Motors: text only — no link, no logo, no screenshots.
 - Kazakh name: «Шахар Елнұр»; school: «№264 мектеп, Қызылорда».
 - No photos, stock images, external fonts or CDNs. Decorations are hand-written inline SVG.
-- The site URL (InfinityFree subdomain) is not chosen yet — keep it out of the HTML.
+- The site URL is https://sh-yelnur.infinityfreeapp.com/ — keep it out of the HTML (all links stay relative).
 
 ## Twin rule
 
@@ -71,4 +71,4 @@ JSON translations.
 ## Open items (owner)
 
 - GitHub 2FA: owner to confirm.
-- InfinityFree subdomain: not chosen yet.
+- InfinityFree subdomain: https://sh-yelnur.infinityfreeapp.com/ (deployed).

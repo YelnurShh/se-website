@@ -12,6 +12,9 @@
 //   CHROMIUM_EXECUTABLE  explicit path for the "chromium" run; by default Playwright's own build is used, and if
 //                      that exact revision is not installed, the newest Playwright Chromium in ms-playwright/ is used
 //
+// Free hosts such as InfinityFree answer the first request of a new visitor with a JavaScript check page that sets
+// a technical cookie (__test) and reloads. For a deployed BASE_URL the suite passes this check once in a real browser
+// and then sends the host's cookies (and a browser User-Agent) with every request; the page code itself is unchanged.
 // Nothing is ever opened on GitHub: window.open is stubbed for the form and github.com is routed to a stub page.
 import { describe, test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -53,6 +56,9 @@ const VIEWPORTS = {
 const KAZAKH_ONLY = /[әғқңөұүһіӘҒҚҢӨҰҮҺІ]/;
 
 let BASE = process.env.BASE_URL;
+const hostCookies = new WeakMap(); // browser -> cookies set by the hosting provider's bot check (deployed BASE_URL only)
+let fetchHeaders = {};
+const get = (u) => fetch(u, { headers: fetchHeaders });
 let server;
 const dicts = {};
 
@@ -86,8 +92,16 @@ before(async () => {
   if (!BASE) BASE = await startServer();
   if (!BASE.endsWith('/')) BASE += '/';
   console.log(`# BASE_URL ${BASE}  browsers: ${BROWSERS.join(', ')}  screenshots: ${SHOT_DIR}`);
+  if (process.env.BASE_URL) {
+    const b = await chromium.launch({ channel: 'chrome' });
+    try {
+      const { cookies, ua } = await passHostCheck(b);
+      fetchHeaders = { 'user-agent': ua, cookie: cookies.map((c) => `${c.name}=${c.value}`).join('; ') };
+      console.log(`# host cookies after the bot check (Node fetch): ${cookies.map((c) => c.name).join(', ') || 'none'}`);
+    } finally { await b.close(); }
+  }
   for (const lang of LANGS) {
-    const res = await fetch(new URL(`content/i18n/${lang}.json`, BASE));
+    const res = await get(new URL(`content/i18n/${lang}.json`, BASE));
     assert.equal(res.status, 200, `${lang}.json is served`);
     dicts[lang] = await res.json();
   }
@@ -95,6 +109,20 @@ before(async () => {
 });
 
 after(() => server?.kill());
+
+/**
+ * Opens the deployed site once in the given browser and returns the cookies the host's bot check set there.
+ * The check cookie is accepted only from the same kind of browser, so every browser passes the check itself.
+ */
+async function passHostCheck(b) {
+  const ctx = await b.newContext();
+  try {
+    const page = await ctx.newPage();
+    await page.goto(BASE);
+    await page.waitForSelector('body[data-page]', { timeout: 30000 }); // the real page, after any check reload
+    return { cookies: await ctx.cookies(BASE), ua: await page.evaluate(() => navigator.userAgent) };
+  } finally { await ctx.close(); }
+}
 
 /** chrome = installed Google Chrome; chromium = Playwright's bundled Chromium (Chrome for Testing). */
 async function launch(name) {
@@ -124,6 +152,8 @@ const url = (file, lang) => new URL(file + (lang ? `?lang=${lang}` : ''), BASE).
 /** Opens a page in a fresh context and records console errors, page errors and every request. */
 async function open(browser, file, { lang, viewport = VIEWPORTS.desktop, locale = 'en-US', javaScriptEnabled = true, init } = {}) {
   const context = await browser.newContext({ viewport, locale, javaScriptEnabled });
+  const cookies = hostCookies.get(browser);
+  if (cookies?.length) await context.addCookies(cookies);
   // github.com is never contacted: every request there gets a local stub page.
   await context.route(/^https:\/\/github\.com\//, (route) =>
     route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: '<!doctype html><title>stub</title>stub' }));
@@ -138,9 +168,10 @@ async function open(browser, file, { lang, viewport = VIEWPORTS.desktop, locale 
   return { context, page, response, log, close: () => context.close() };
 }
 
-/** Waits until the switcher marks `lang` as active and <html lang> matches. */
+/** Waits until the dictionary request is finished, the switcher marks `lang` as active and <html lang> matches. */
 function waitLang(page, lang) {
   return page.waitForFunction((l) =>
+    Boolean(document.documentElement.dataset.i18nState) &&
     document.documentElement.lang === l &&
     document.querySelector(`button[data-lang="${l}"]`)?.getAttribute('aria-pressed') === 'true', lang, { timeout: 5000 });
 }
@@ -187,6 +218,11 @@ for (const browserName of BROWSERS) {
     before(async () => {
       browser = await launch(browserName);
       console.log(`# ${browserName}: ${browser.version()}`);
+      if (process.env.BASE_URL) {
+        const { cookies } = await passHostCheck(browser);
+        hostCookies.set(browser, cookies);
+        console.log(`# ${browserName}: host cookies after the bot check: ${cookies.map((c) => c.name).join(', ') || 'none'}`);
+      }
     });
     after(async () => browser?.close());
 
@@ -347,7 +383,7 @@ for (const browserName of BROWSERS) {
             .map((c) => [c, ctx.measureText(c).width]));
         });
         for (const [ch, w] of Object.entries(widths)) assert.ok(w > 0, `${ch} width ${w}`);
-        const kkBytes = await (await fetch(new URL('content/i18n/kk.json', BASE))).arrayBuffer();
+        const kkBytes = await (await get(new URL('content/i18n/kk.json', BASE))).arrayBuffer();
         assert.doesNotThrow(() => new TextDecoder('utf-8', { fatal: true }).decode(kkBytes), 'kk.json is valid UTF-8');
       } finally { await close(); }
     });
@@ -634,6 +670,28 @@ for (const browserName of BROWSERS) {
       } finally { await close(); }
     });
 
+    test(`[${browserName}] D-05 AC-09: a form sent before the dictionary has loaded (slow host) uses the Kazakh labels of the page`, async () => {
+      const { page, context, close } = await open(browser, null, { init: stubWindowOpen });
+      try {
+        // Every dictionary answers only after 3 s, like a slow free host.
+        await context.route(/\/content\/i18n\/(kk|ru|en)\.json$/, async (route) => {
+          await new Promise((r) => setTimeout(r, 3000));
+          await route.continue();
+        });
+        await page.goto(url('contact.html', 'kk'), { waitUntil: 'domcontentloaded' });
+        await page.waitForFunction(() => document.documentElement.classList.contains('js')); // main.js has run
+        assert.equal(await page.evaluate(() => document.documentElement.dataset.i18nState), undefined, 'dictionary still loading');
+        await page.fill('#cf-name', 'Әлия');
+        await page.fill('#cf-topic', 'Сұрақ');
+        await page.fill('#cf-message', 'Сәлеметсіз бе, сайтыңыз туралы сұрағым бар.');
+        await page.click('#contact-form button[type="submit"]');
+        const opened = await page.evaluate(() => window.__opened);
+        assert.equal(opened.length, 1, 'window.open called once');
+        assert.equal(new URL(opened[0][0]).searchParams.get('body'),
+          `Сәлеметсіз бе, сайтыңыз туралы сұрағым бар.\n\n${dicts.kk.form.issueFrom}: Әлия\n\n---\n${dicts.kk.form.issueFooter}`);
+      } finally { await close(); }
+    });
+
     test(`[${browserName}] AC-07 NFR-03: first Tab stop is the skip link, it moves focus to main, every control is reachable and focus is always visible`, async () => {
       const { page, close } = await open(browser, null);
       try {
@@ -833,6 +891,8 @@ for (const browserName of BROWSERS) {
         return;
       }
       const ctx = await browser.newContext();
+      const cookies = hostCookies.get(browser) ?? [];
+      if (cookies.length) await ctx.addCookies(cookies.map((c) => ({ ...c, secure: false })));
       try {
         const res = await ctx.request.get(`http://${base.host}${base.pathname}`, { maxRedirects: 0 });
         assert.ok([301, 302, 307, 308].includes(res.status()), `status ${res.status()}`);

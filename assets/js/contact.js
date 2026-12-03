@@ -8,6 +8,14 @@ export const LIMITS = Object.freeze({
   topic: Object.freeze({ min: 3, max: 100 }),
   message: Object.freeze({ min: 10, max: 1000 })
 });
+/**
+ * Issue labels used while no dictionary is loaded yet (slow host) or at all. The HTML fallback text of the
+ * site is Kazakh, so these are the Kazakh dictionary values (a unit test keeps them equal to kk.json). D-05.
+ */
+export const FALLBACK_LABELS = Object.freeze({
+  from: 'Кімнен',
+  footer: 'Сайттағы байланыс формасы арқылы дайындалды.'
+});
 export const MAX_TITLE_LENGTH = 100;
 export const MAX_BODY_LENGTH = 1200;
 export const MAX_URL_LENGTH = 7500;
@@ -135,7 +143,10 @@ export function initContact(form, { openWindow = (url) => window.open(url, '_bla
     }
 
     const url = buildIssueUrl(values, {
-      labels: { from: t('form.issueFrom'), footer: t('form.issueFooter') }
+      labels: {
+        from: t('form.issueFrom') ?? FALLBACK_LABELS.from,
+        footer: t('form.issueFooter') ?? FALLBACK_LABELS.footer
+      }
     });
     if (issueLink) issueLink.setAttribute('href', url);
     if (success) success.hidden = false;
