@@ -390,3 +390,12 @@ than the failsafe), because a Kazakh page can no longer be used before its dicti
 is unchanged. First full run: D-05 failed in both browsers for exactly this reason (`evidence/test_e2e_run8_attempt1.log`).
 Result: `npm test` 32/32 (`evidence/test_unit_run8.log`); `npm run test:e2e` 52 tests, 50 pass, 0 fail, 2 skipped
 (AC-15, deployed only) (`evidence/test_e2e_run8.log`, screenshots `evidence/screenshots_run8/`).
+
+### 8.1 Deployed site after iteration 4 (commit d44d12c uploaded through the File Manager)
+
+| Browser | Log | Tests | Pass | Fail | Notes |
+|---------|-----|-------|------|------|-------|
+| Chrome | `test_e2e_deployed_run9_chrome.log` | 26 | 25 | 1 | Only FR-12 AC-16 (H-01). D-06 passes on the host. |
+| Chromium | `test_e2e_deployed_run9_chromium.log` | 26 | 25 | 1 | Only FR-12 AC-16 (H-01). |
+
+Screenshots: `evidence/screenshots_deployed_run9/`.
