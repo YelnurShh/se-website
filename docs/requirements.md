@@ -33,14 +33,13 @@ In scope:
 - No frameworks, no npm runtime dependencies, no build step.
 - Do not buy hosting, domains or subscriptions.
 - Only facts from `docs/context.md`; private data is never published.
-- Twin rule: the site must not look like my twin brother's site (he uses a dark theme, a single-page timeline and a build step — none of these are used here).
 - Deadline: December 06, 2026.
 
 ## 5. Risks
 
 | ID | Risk | Mitigation |
 |----|------|------------|
-| R-01 | Site looks similar to the twin brother's site | Different visual style, multi-page structure, different language mechanism; compare before release |
+| R-01 | Site looks like a generic template | Own visual style (paper and ink), own inline SVG, no templates or copied designs |
 | R-02 | AI-generated text adds invented facts | Every text checked against `docs/context.md`; review step before each commit |
 | R-03 | Poor Kazakh/Russian translation | I review all translations myself; one native speaker in manual testing |
 | R-04 | JSON dictionary fails to load (network, wrong path on host) | English text is already in the HTML as fallback (Kazakh before iteration 3) |

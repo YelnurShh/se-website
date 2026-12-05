@@ -30,11 +30,9 @@ over HTTPS, at least 12 tests, no login (authentication is optional and NOT impl
 Phone number, home address, e-mail address, grades, documents, ID numbers, photos (none supplied),
 the amount of the prize, family members' names other than the twin brother.
 
-## Twin rule
-The twin brother builds his own website for the same course. The two websites must not be similar.
-This site: light "paper and ink" sketchbook look, multi-page static site, runtime JSON-based language switching,
-contact form that prepares a GitHub issue. Do NOT use a dark theme, a single-page timeline, or a build step
-(those belong to the brother's design).
+## Style rules
+Light "paper and ink" sketchbook look, multi-page static site, runtime JSON-based language switching,
+contact form that prepares a GitHub issue, no build step.
 
 ## Technical constraints
 - Static files only (InfinityFree free plan; no PHP needed, no database, no e-mail sending).

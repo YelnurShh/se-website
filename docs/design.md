@@ -1,8 +1,7 @@
 # Software design (T3)
 
 Style: light "paper and ink" sketchbook — off-white paper background, dark ink text, thin hand-drawn-looking
-lines, one accent colour (ink blue). Minimal, smart, modern. No dark theme, no single-page timeline,
-no build step (twin rule).
+lines, one accent colour (ink blue). Minimal, smart, modern. Separate HTML pages, no build step.
 
 ## 1. Sitemap
 
@@ -181,7 +180,7 @@ URLs are root-absolute (`/assets/…`, `/index.html`, …) instead of relative, 
 ## 8. Design decisions and trade-offs
 
 **DD-01 — Runtime JSON dictionaries instead of three copies of every page.**
-- Pros: one HTML structure, content separate from presentation, easy key-parity test, switch without reload, different from brother's approach.
+- Pros: one HTML structure, content separate from presentation, easy key-parity test, switch without reload.
 - Cons: needs JavaScript; brief flash of Kazakh before a Russian or English dictionary loads; search engines mainly see Kazakh.
 - Mitigation: English fallback in HTML, so every page is readable without JavaScript.
 

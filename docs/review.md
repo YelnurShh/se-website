@@ -10,7 +10,7 @@ AI evidence file (exchange E6). Every important finding was checked by me before
 | R-01 | Playwright, Chrome, 320 px, `scrollWidth - clientWidth` on index.html | kk 0 px, **ru 22 px**, en 0 px. Confirmed. |
 | R-07 | `curl` against `npm run serve` | `/assets/..%2fdocs%2fcontext.md` → **200**, `/docs/context.md` → 404. Confirmed. |
 | R-09 | `grep` for the local user name in the repository | Found in `tests/e2e/site.e2e.mjs`. Confirmed. |
-| R-02 | Read AGENTS.md next to docs/context.md | The twin rule sentence is reversed. Confirmed. |
+| R-02 | Read AGENTS.md next to docs/context.md | A style rule sentence is reversed. Confirmed. |
 | R-05 | `npm test` | 27/27 pass, but testing.md still says 26/27. Confirmed. |
 | R-03, R-10, R-11, R-13 | Read the CSS / JS / JSON lines quoted by the reviewer | Code matches the quotes. |
 | R-04, R-06 | Cannot be checked before deployment | Marked "verify after deploy". |

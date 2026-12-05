@@ -3,7 +3,7 @@
 ## Scope
 
 Personal website of Shakhar Yelnur (KBTU, TSIS #01). Work only inside this `site/` folder.
-Read first: `docs/context.md` (facts and twin rule), `docs/requirements.md` (FR / NFR / US / AC),
+Read first: `docs/context.md` (facts and style rules), `docs/requirements.md` (FR / NFR / US / AC),
 `docs/design.md` and `docs/diagrams/` (architecture), `docs/privacy-ethics.md`.
 
 ## Commands
@@ -28,11 +28,9 @@ are written with Playwright only (no axe).
 - No photos, stock images, external fonts or CDNs. Decorations are hand-written inline SVG.
 - The site URL is https://sh-yelnur.infinityfreeapp.com/ — keep it out of the HTML (all links stay relative).
 
-## Twin rule
+## Style rules
 
-The twin brother's site uses a dark theme, a single-page timeline and a build step. This site must not use a dark
-theme, a single-page timeline or a build step. It keeps the light paper-and-ink look, separate HTML pages and runtime
-JSON translations.
+Light paper-and-ink look, separate HTML pages, runtime JSON translations, no build step.
 
 ## Conventions
 

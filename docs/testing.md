@@ -79,8 +79,8 @@ Changed in run 4:
   - R-01 `assets/css/style.css`: `.hero` and `.page-intro` get `grid-template-columns: minmax(0, 1fr)` in the
     mobile-first base (and `minmax(0, 1fr) auto` for `.page-intro` from 600 px). Home in Russian no longer
     overflows by 22 px at 320 px.
-  - R-02 `AGENTS.md`: twin rule sentence corrected (no dark theme, single-page timeline or build step; keeps the
-    light paper-and-ink look, separate HTML pages and runtime JSON translations).
+  - R-02 `AGENTS.md`: style rule sentence corrected (light paper-and-ink look, separate HTML pages, runtime JSON
+    translations, no build step).
   - R-03 `assets/css/style.css`: white focus outline on the active (blue) language button; was orange on blue ≈ 1.9:1.
   - R-04 `content/i18n/{kk,ru,en}.json` (`contact.privacy1`), `contact.html` fallback, `docs/privacy-ethics.md`,
     `docs/design.md`: the site itself sets no cookies and uses no analytics; the free hosting provider may set a
