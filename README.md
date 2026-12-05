@@ -57,6 +57,8 @@ the English text, so the page is readable even without JavaScript.
 On load, `i18n.js` picks the language from `?lang=` → `localStorage["lang"]` → English (the default for every
 new visitor, whatever the browser language; owner decision after the review of the deployed site),
 fetches `content/i18n/<lang>.json` and fills every marked element with `textContent` (never `innerHTML`).
+`assets/js/lang-boot.js` (a tiny classic script in `<head>`) hides the page until a chosen Kazakh or Russian
+language has been applied, so the English text never flashes on page change (3 s failsafe).
 It also sets `<html lang>`, the page title and the meta description (`meta.<page>.*`, where `<page>` is
 `<body data-page>`). If a dictionary fails to load, the Kazakh version is used and a short notice is shown.
 

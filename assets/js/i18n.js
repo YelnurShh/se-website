@@ -190,6 +190,7 @@ export async function setLanguage(lang, { doc = document, persist = true } = {})
   markLanguage(doc, code);
   // "loaded" once a dictionary is applied, "fallback" when the English HTML text stays; used by the browser tests.
   doc.documentElement.dataset.i18nState = dict ? (failed ? 'fallback' : 'loaded') : 'fallback';
+  doc.documentElement.classList?.remove('i18n-pending'); // show the page again (lang-boot.js hid it)
 
   const notice = doc.getElementById('i18n-notice');
   if (notice) notice.hidden = !failed;

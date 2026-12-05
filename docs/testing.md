@@ -199,6 +199,7 @@ Other requirements covered by runs 1, 2, 3 and 4:
 
 | D-04 | Low | FR-07, NFR-02 (unit test) vs AC-07 / task rule "root-absolute URLs in 404.html" | `404.html`, unit test `FR-07 NFR-02: header, navigation, language switcher and footer markup are identical on all pages` | `AssertionError: 404.html header` — expected `<a class="brand" href="index.html">` and `href="index.html"` … `href="contact.html"` (as in `index.html`), actual `href="/index.html"` … `href="/contact.html"`. Found in run 3, caused by the D-03 fix: the test requires byte-identical header/footer markup on all seven pages, while `404.html` must now use root-absolute URLs and the other pages keep relative ones. | **Fixed in run 4** (test change, see 3.4) |
 | D-05 | Low | AC-09, FR-10 | `assets/js/contact.js`, deployed site (first deployed run, Chrome and Chromium) | `AC-09 … (kk)`: expected issue body `…Кімнен: Әлия … Сайттағы байланыс формасы арқылы дайындалды.`, actual `…From: Әлия … Prepared with the contact form on the website.` On the slower host the Kazakh page is already marked `kk` in the HTML while `kk.json` is still loading; a form sent in that moment used the English default labels of `buildIssueBody`. | **Fixed in run 6** (see 3.5) |
+| D-06 | Low | FR-09, NFR-01 | every page opened with `?lang=kk` / `?lang=ru` or a stored Kazakh/Russian choice (found by the owner on the deployed site, iteration 4) | The English fallback text was painted first and replaced by the chosen language when the dictionary arrived, so the text flashed and the layout jumped for 1-2 s on every page change. | **Fixed in run 8** (see section 8) |
 
 In run 1 both defects failed in both browsers, so they counted as 4 failed test runs. In run 2 only D-03 fails (2 test runs).
 In run 3 only D-04 fails (1 unit test). In run 4 nothing fails.
@@ -372,3 +373,20 @@ Result: `npm test` 32/32 (`evidence/test_unit_run7.log`); `npm run test:e2e` 50 
 
 Final deployed result for iteration 3: 24/25 in Chrome (run 8) and 24/25 in Chromium (run 5); the only failing check is
 the host limitation H-01. Screenshots: `evidence/screenshots_deployed_run5/`.
+
+## 8. Run 8 (iteration 4: no flash of the English text, D-06)
+
+Found by the owner on the deployed site: when moving to another page in Kazakh or Russian, the English fallback text
+was shown first and then replaced, and the text "squeezed" for 1-2 seconds. Cause: the HTML is English (iteration 3)
+and the chosen language is applied only after `i18n.js` has fetched the dictionary. Fix: `assets/js/lang-boot.js`, a
+small classic script in `<head>` of every page, reads `?lang=` or the stored choice before the first paint; for
+Kazakh or Russian it adds `i18n-pending` to `<html>`, which hides the body (`style.css`) until `i18n.js` has applied
+the language (or decided on the fallback). A 3 s failsafe shows the page anyway; without JavaScript nothing is hidden.
+New browser test D-06 samples every animation frame and fails if the English h1 is visible on a Kazakh or Russian
+page; it also checks the failsafe with `main.js` blocked. It failed before the fix
+(`evidence/test_e2e_D-06_before_fix.log`: "education.html?lang=kk: English h1 was visible before the kk text") and
+passes after it (`evidence/test_e2e_D-06_after_fix.log`). The D-05 test now delays the dictionaries by 6 s (longer
+than the failsafe), because a Kazakh page can no longer be used before its dictionary arrives; the D-05 check itself
+is unchanged. First full run: D-05 failed in both browsers for exactly this reason (`evidence/test_e2e_run8_attempt1.log`).
+Result: `npm test` 32/32 (`evidence/test_unit_run8.log`); `npm run test:e2e` 52 tests, 50 pass, 0 fail, 2 skipped
+(AC-15, deployed only) (`evidence/test_e2e_run8.log`, screenshots `evidence/screenshots_run8/`).

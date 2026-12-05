@@ -673,13 +673,16 @@ for (const browserName of BROWSERS) {
     test(`[${browserName}] D-05 AC-09: a form sent before the dictionary has loaded (slow host) uses the English labels of the page`, async () => {
       const { page, context, close } = await open(browser, null, { init: stubWindowOpen });
       try {
-        // Every dictionary answers only after 3 s, like a slow free host.
+        // Every dictionary answers only after 6 s, like a very slow free host. Since D-06 a Kazakh page stays hidden
+        // while its dictionary loads, but only for 3 s (failsafe); after that the English page is usable and a form
+        // can be sent before the dictionary arrives. That is the D-05 case.
         await context.route(/\/content\/i18n\/(kk|ru|en)\.json$/, async (route) => {
-          await new Promise((r) => setTimeout(r, 3000));
+          await new Promise((r) => setTimeout(r, 6000));
           await route.continue();
         });
         await page.goto(url('contact.html', 'kk'), { waitUntil: 'domcontentloaded' });
         await page.waitForFunction(() => document.documentElement.classList.contains('js')); // main.js has run
+        await page.waitForFunction(() => getComputedStyle(document.body).visibility === 'visible', null, { timeout: 5000 });
         assert.equal(await page.evaluate(() => document.documentElement.dataset.i18nState), undefined, 'dictionary still loading');
         await page.fill('#cf-name', 'Әлия');
         await page.fill('#cf-topic', 'Сұрақ');
@@ -690,6 +693,54 @@ for (const browserName of BROWSERS) {
         assert.equal(new URL(opened[0][0]).searchParams.get('body'),
           `Сәлеметсіз бе, сайтыңыз туралы сұрағым бар.\n\n${dicts.en.form.issueFrom}: Әлия\n\n---\n${dicts.en.form.issueFooter}`);
       } finally { await close(); }
+    });
+
+    test(`[${browserName}] D-06 FR-09: a page opened in Kazakh or Russian never shows the English fallback text first; failsafe after 3 s`, async () => {
+      const { page, context, close } = await open(browser, null);
+      try {
+        // Slow dictionary, like a slow host: the English HTML would be visible for 1 s without the fix.
+        await context.route(/\/content\/i18n\/(kk|ru)\.json$/, async (route) => {
+          await new Promise((r) => setTimeout(r, 1000));
+          await route.continue();
+        });
+        // Sample every frame: is the body visible, and which h1 text is shown?
+        await context.addInitScript(() => {
+          window.__frames = [];
+          const sample = () => {
+            if (document.body) {
+              window.__frames.push({
+                visible: getComputedStyle(document.body).visibility === 'visible',
+                h1: document.querySelector('h1')?.textContent ?? ''
+              });
+            }
+            if (!document.documentElement.dataset.i18nState || window.__frames.length < 5) requestAnimationFrame(sample);
+          };
+          requestAnimationFrame(sample);
+        });
+        for (const [file, pageName, lang] of [['education.html', 'education', 'kk'], ['contact.html', 'contact', 'ru']]) {
+          await page.goto(url(file, lang));
+          await waitLang(page, lang);
+          const frames = await page.evaluate(() => window.__frames);
+          assert.ok(frames.length >= 5, `${file}: frames sampled`);
+          const englishShown = frames.filter((f) => f.visible && f.h1 === dicts.en[pageName].title);
+          assert.deepEqual(englishShown, [], `${file}?lang=${lang}: English h1 was visible before the ${lang} text`);
+          assert.ok(frames.some((f) => !f.visible), `${file}: the page was hidden while the dictionary loaded`);
+          assert.equal(await page.evaluate(() => document.documentElement.classList.contains('i18n-pending')), false);
+          assert.equal(await page.locator('h1').innerText(), dicts[lang][pageName].title);
+        }
+        // English needs no dictionary wait: nothing is hidden.
+        await page.goto(url('life.html', 'en'));
+        assert.equal(await page.evaluate(() => document.documentElement.classList.contains('i18n-pending')), false);
+      } finally { await close(); }
+      // Failsafe: if the language scripts never run, the page is shown after 3 s.
+      const v = await open(browser, null);
+      try {
+        await v.context.route(/\/assets\/js\/main\.js$/, (route) => route.abort());
+        await v.page.goto(url('plans.html', 'kk'));
+        assert.equal(await v.page.evaluate(() => getComputedStyle(document.body).visibility), 'hidden', 'hidden at first');
+        await v.page.waitForFunction(() => getComputedStyle(document.body).visibility === 'visible', null, { timeout: 5000 });
+        assert.equal(await v.page.locator('h1').innerText(), dicts.en.plans.title, 'English fallback text is shown');
+      } finally { await v.close(); }
     });
 
     test(`[${browserName}] AC-07 NFR-03: first Tab stop is the skip link, it moves focus to main, every control is reachable and focus is always visible`, async () => {

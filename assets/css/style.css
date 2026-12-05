@@ -980,3 +980,8 @@ main > * + * {
     animation: none;
   }
 }
+
+/* ---------- no flash of the English fallback text (iteration 4, see assets/js/lang-boot.js) ---------- */
+.i18n-pending body {
+  visibility: hidden;
+}

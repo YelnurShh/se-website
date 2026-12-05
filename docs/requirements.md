@@ -68,7 +68,7 @@ In scope:
 | FR-06 | The Plans page shows future plans: master's degree abroad, then career growth. |
 | FR-07 | Every page has the same main navigation to all six pages and marks the current page. |
 | FR-08 | Every page has a language switcher (kk / ru / en) that translates all text, navigation, buttons, validation messages, page title and meta description without reloading. |
-| FR-09 | The chosen language is remembered when the visitor moves to another page or returns later. A new visitor sees English first (changed in iteration 3 after my review of the deployed site; before: browser language, then Kazakh). |
+| FR-09 | The chosen language is remembered when the visitor moves to another page or returns later. A new visitor sees English first (changed in iteration 3 after my review of the deployed site; before: browser language, then Kazakh). A page opened in the chosen language never shows the English text first (iteration 4, D-06). |
 | FR-10 | The Contact page has a form (optional name or nickname, topic, message) that validates input and opens a pre-filled GitHub "new issue" page in the site repository. |
 | FR-11 | The Contact page shows the GitHub profile link and a short privacy statement. |
 | FR-12 | Unknown URLs show a custom 404 page with a link back to Home. |

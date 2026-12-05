@@ -167,6 +167,7 @@ URLs are root-absolute (`/assets/…`, `/index.html`, …) instead of relative, 
 3. It fetches `content/i18n/{lang}.json`, replaces each element's `textContent` (never `innerHTML`), updates `<title>` and meta description (`meta.<page>.*`, `<page>` = `<body data-page>`) and `<html lang>`.
 4. The switcher (three `<button>`s with `aria-pressed`) calls the same function, saves the choice in `localStorage` and in `?lang=` (`history.replaceState`), adds `?lang=` to internal `.html` links and updates text without reload.
 5. Validation messages in `contact.js` are read from the same dictionary.
+5a. Iteration 4 (D-06): `lang-boot.js` in `<head>` reads `?lang=` / the stored choice before the first paint and hides the body for Kazakh or Russian until step 3 is done (3 s failsafe), so the English fallback never flashes.
 6. If the dictionary cannot be loaded, the English dictionary is used (if that fails too, the English text from the HTML stays) and a small notice is shown (graceful failure, AC-05). A missing key leaves the element's current text unchanged.
 7. A unit test checks that `kk.json`, `ru.json` and `en.json` have exactly the same keys and no empty values.
 
